@@ -3,6 +3,7 @@ const path = require('path');
 const compression = require('compression');
 const express = require('express');
 const session = require('express-session');
+const { sendPage, version } = require('./lib/pages');
 const { setup, explain } = require('./config/setup');
 const { MySqlStore } = require('./lib/sessionStore');
 const { headers, sameSite } = require('./middleware/security');
@@ -16,10 +17,17 @@ if (production) app.set('trust proxy', 1);
 
 app.use(compression()); // smaller files
 app.use(headers);
+// CSS and JS have a version in their address (see lib/pages.js), so browsers can safely keep them for a year.
+app.use('/v/:version', (req, res, next) => {
+  req.keep = production && req.params.version === version;
+  next();
+}, express.static(path.join(__dirname, 'public'), {
+  setHeaders: (res) => res.set('Cache-Control', res.req.keep ? 'public, max-age=31536000, immutable' : 'no-cache')
+}));
+// Pictures and fonts rarely change, so they are kept for a week.
 app.use(express.static(path.join(__dirname, 'public'), {
-  // Pictures and fonts rarely change. Code may change with every update, so it is kept only briefly.
   setHeaders: (res, file) => {
-    if (production) res.set('Cache-Control', `public, max-age=${/\.(css|js)$/.test(file) ? 300 : 604800}`);
+    if (production) res.set('Cache-Control', /\.(css|js)$/.test(file) ? 'no-cache' : 'public, max-age=604800');
   }
 }));
 app.use(express.json({ limit: '20kb' }));
@@ -45,7 +53,7 @@ app.use((err, req, res, next) => {
   const message = status >= 500 || !(err instanceof AppError) ? 'Something went wrong. Please try again.' : err.message;
   if (req.originalUrl.startsWith('/api')) return res.status(status).json({ error: message, fields: err.fields });
   const file = [403, 404].includes(status) ? status : 'error';
-  res.status(status).sendFile(`${file}.html`, { root: path.join(__dirname, 'pages') });
+  return sendPage(res.status(status), file);
 });
 
 const PORT = process.env.PORT || 3000;

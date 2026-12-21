@@ -1,12 +1,11 @@
 // Sends the HTML file for each address. The page's own JavaScript then asks /api for its data.
-const path = require('path');
 const router = require('express').Router();
 const { allow } = require('../middleware/auth');
 const { findRequest } = require('../controllers/data');
 const AppError = require('../lib/errors');
+const { sendPage } = require('../lib/pages');
 
-const folder = path.join(__dirname, '../pages');
-const page = (file) => (req, res) => res.set('Cache-Control', 'no-cache').sendFile(`${file}.html`, { root: folder });
+const page = (file) => (req, res) => sendPage(res, file);
 
 // Open to everyone
 router.get('/', page('home'));
@@ -35,11 +34,11 @@ router.get('/requests/:id/edit', allow('person', 'hospital'), async (req, res) =
   const request = await findRequest(req.params.id);
   if (request.user_id !== req.user.id) throw new AppError(403, 'Only the person who made this request can edit it.');
   if (request.status !== 'open') return res.redirect(`/requests/${request.id}`);
-  page('request-form')(req, res);
+  await sendPage(res, 'request-form');
 });
 router.get('/requests/:id', async (req, res) => {
   await findRequest(req.params.id); // answers "not found" when it does not exist
-  page('request')(req, res);
+  await sendPage(res, 'request');
 });
 
 // Links from the first version keep working.
