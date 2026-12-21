@@ -9,6 +9,15 @@
     <link rel="icon" href="/images/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/fonts/overlock-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/css/style.css" />
+    <!-- Load the code and the data at the same time, so the page opens faster -->
+    <link rel="modulepreload" href="/js/html.js" />
+    <link rel="modulepreload" href="/js/format.js" />
+    <link rel="modulepreload" href="/js/components.js" />
+    <link rel="modulepreload" href="/js/live-list.js" />
+    <link rel="modulepreload" href="/js/api.js" />
+    <link rel="modulepreload" href="/js/messages.js" />
+    <link rel="modulepreload" href="/js/layout.js" />
+    <link rel="preload" href="/api/me" as="fetch" crossorigin />
     <script type="module" src="/js/pages/admin.js"></script>
   </head>
   <body>

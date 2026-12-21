@@ -1,8 +1,11 @@
+import { early } from '../api.js';
 import { html, render } from '../html.js';
 import { date, plural } from '../format.js';
 import { pager } from '../components.js';
 import { liveList } from '../live-list.js';
 import { start } from '../layout.js';
+
+early(`/api/community${location.search}`);
 
 const leader = (d) => html`<li>
   <span class="place"><span class="visually-hidden">Place </span>${d.place}</span><span class="group-chip">${d.blood_group}</span>

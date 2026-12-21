@@ -1,11 +1,12 @@
 // One blood request. What you see depends on who you are.
-import { api } from '../api.js';
+import { api, early } from '../api.js';
 import { html, render } from '../html.js';
 import { date, neededText, phone, plural } from '../format.js';
 import { icon, requestBag, stateBadge, verifiedBadge } from '../components.js';
 import { setBack, start } from '../layout.js';
 
 const id = location.pathname.split('/')[2];
+early(`/api/requests/${id}`);
 const STATUS = { invited: 'Invited, no answer yet', offered: 'Offered to donate', donated: 'Donated', declined: 'Said no', withdrawn: 'Withdrew', released: 'Closed' };
 
 // A button that asks first, then does something on the server.

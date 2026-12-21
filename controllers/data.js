@@ -20,13 +20,11 @@ function paging(req, total) {
 exports.me = (req, res) => res.json({ user: ownProfile(req.user) });
 
 exports.home = async (req, res) => {
-  const [urgent] = await pool.query("SELECT * FROM request_overview WHERE state = 'open' AND donated + offered < units ORDER BY needed_by, id LIMIT 3");
   const [[totals]] = await pool.query(`
     SELECT (SELECT COUNT(*) FROM donor_profiles d JOIN users u ON u.id = d.user_id WHERE u.active) AS donors,
            (SELECT COUNT(*) FROM matches WHERE status = 'donated') AS donations,
-           (SELECT COUNT(DISTINCT city) FROM users WHERE active) AS cities,
-           (SELECT COUNT(*) FROM request_overview WHERE state = 'open') AS open_requests`);
-  res.json({ urgent: urgent.map(publicRequest), totals });
+           (SELECT COUNT(DISTINCT city) FROM users WHERE active) AS cities`);
+  res.json({ totals });
 };
 
 exports.requests = async (req, res) => {

@@ -1,5 +1,6 @@
 require('dotenv').config({ quiet: true });
 const path = require('path');
+const compression = require('compression');
 const express = require('express');
 const session = require('express-session');
 const { setup, explain } = require('./config/setup');
@@ -13,8 +14,14 @@ const production = process.env.NODE_ENV === 'production';
 app.disable('x-powered-by');
 if (production) app.set('trust proxy', 1);
 
+app.use(compression()); // smaller files
 app.use(headers);
-app.use(express.static(path.join(__dirname, 'public'), { maxAge: production ? '1d' : 0 }));
+app.use(express.static(path.join(__dirname, 'public'), {
+  // Pictures and fonts rarely change. Code may change with every update, so it is kept only briefly.
+  setHeaders: (res, file) => {
+    if (production) res.set('Cache-Control', `public, max-age=${/\.(css|js)$/.test(file) ? 300 : 604800}`);
+  }
+}));
 app.use(express.json({ limit: '20kb' }));
 app.use(session({
   store: new MySqlStore(),

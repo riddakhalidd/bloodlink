@@ -1,8 +1,11 @@
+import { early } from '../api.js';
 import { html, render } from '../html.js';
 import { phone, plural } from '../format.js';
 import { pager } from '../components.js';
 import { liveList } from '../live-list.js';
 import { start } from '../layout.js';
+
+early(`/api/admin/users${location.search}`);
 
 const badge = (style, text) => html`<span class="state state-${style}">${text}</span>`;
 function status(u) {

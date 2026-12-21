@@ -1,8 +1,11 @@
+import { early } from '../api.js';
 import { html, render } from '../html.js';
 import { plural } from '../format.js';
 import { empty, pager } from '../components.js';
 import { liveList } from '../live-list.js';
 import { setBack, start } from '../layout.js';
+
+early(`/api/donors${location.search}`);
 
 const CONTACTED = { invited: 'Invited', offered: 'Offered', declined: 'Said no' };
 

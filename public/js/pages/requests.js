@@ -1,8 +1,11 @@
+import { early } from '../api.js';
 import { html, render } from '../html.js';
 import { plural } from '../format.js';
 import { empty, pager, requestList } from '../components.js';
 import { liveList } from '../live-list.js';
 import { start } from '../layout.js';
+
+early(`/api/requests${location.search}`);
 
 start((user) => {
   document.getElementById('match-only').hidden = !user?.isDonor;

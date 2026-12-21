@@ -1,7 +1,5 @@
 import { api } from '../api.js';
-import { html, render } from '../html.js';
 import { plural } from '../format.js';
-import { requestList } from '../components.js';
 import { start } from '../layout.js';
 
 // Which groups each blood group can give to.
@@ -54,9 +52,7 @@ function setupButtons(user) {
 setupExplorer();
 start(async (user) => {
   setupButtons(user);
-  const { urgent, totals } = await api('/api/home');
-  document.querySelector('.needed .section-head a').textContent = `See all ${totals.open_requests} open requests`;
+  const { totals } = await api('/api/home');
   document.getElementById('totals').textContent =
     `${plural(totals.donors, 'donor')} in ${totals.cities} ${totals.cities === 1 ? 'city' : 'cities'} have given ${plural(totals.donations, 'unit')} so far`;
-  render(document.getElementById('urgent'), urgent.length ? requestList(urgent) : html`<p class="on-red">No one is waiting for blood right now.</p>`);
 });

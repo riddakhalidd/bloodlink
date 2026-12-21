@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -9,6 +9,15 @@
     <link rel="icon" href="/images/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/fonts/overlock-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/css/style.css" />
+    <!-- Load the code and the data at the same time, so the page opens faster -->
+    <link rel="modulepreload" href="/js/api.js" />
+    <link rel="modulepreload" href="/js/html.js" />
+    <link rel="modulepreload" href="/js/format.js" />
+    <link rel="modulepreload" href="/js/components.js" />
+    <link rel="modulepreload" href="/js/layout.js" />
+    <link rel="modulepreload" href="/js/messages.js" />
+    <link rel="preload" href="/api/me" as="fetch" crossorigin />
+    <link rel="preload" href="/api/home" as="fetch" crossorigin />
     <script type="module" src="/js/pages/home.js"></script>
   </head>
   <body>
@@ -80,140 +89,127 @@
             />
           </svg>
         </div>
-        <svg class="hero-curve" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-          <path d="M0 80V72Q720-64 1440 72V80Z" />
-        </svg>
       </section>
 
-      <section class="needed" aria-labelledby="needed-title">
-        <div class="container">
-          <div class="section-head">
-            <h2 id="needed-title">Needed most urgently</h2>
-            <a href="/requests">See all open requests</a>
+      <section class="explorer container" aria-labelledby="explorer-title">
+        <div class="explorer-card">
+          <div class="explorer-intro">
+            <h2 id="explorer-title">Who can your blood help?</h2>
+            <p>Pick a blood group to see who it can go to, and who it can come from.</p>
+            <fieldset class="explorer-pick">
+              <legend class="visually-hidden">Blood group</legend>
+              <label><input type="radio" name="explore" value="O-" /><span>O−</span></label
+              ><label><input type="radio" name="explore" value="O+" checked /><span>O+</span></label
+              ><label><input type="radio" name="explore" value="A-" /><span>A−</span></label
+              ><label><input type="radio" name="explore" value="A+" /><span>A+</span></label
+              ><label><input type="radio" name="explore" value="B-" /><span>B−</span></label
+              ><label><input type="radio" name="explore" value="B+" /><span>B+</span></label
+              ><label><input type="radio" name="explore" value="AB-" /><span>AB−</span></label
+              ><label><input type="radio" name="explore" value="AB+" /><span>AB+</span></label>
+            </fieldset>
           </div>
-          <div id="urgent"><p class="on-red">Loading requests…</p></div>
+          <div class="explorer-result" aria-live="polite">
+            <div>
+              <h3><b data-picked>O+</b> can give to</h3>
+              <ul class="drop-row" data-row="gives">
+                <li data-group="O-">
+                  <svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 2C28 14 37 23 37 32a17 17 0 0 1-34 0C3 23 12 14 20 2Z" /></svg
+                  ><span>O−</span>
+                </li>
+                <li data-group="O+">
+                  <svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 2C28 14 37 23 37 32a17 17 0 0 1-34 0C3 23 12 14 20 2Z" /></svg
+                  ><span>O+</span>
+                </li>
+                <li data-group="A-">
+                  <svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 2C28 14 37 23 37 32a17 17 0 0 1-34 0C3 23 12 14 20 2Z" /></svg
+                  ><span>A−</span>
+                </li>
+                <li data-group="A+">
+                  <svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 2C28 14 37 23 37 32a17 17 0 0 1-34 0C3 23 12 14 20 2Z" /></svg
+                  ><span>A+</span>
+                </li>
+                <li data-group="B-">
+                  <svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 2C28 14 37 23 37 32a17 17 0 0 1-34 0C3 23 12 14 20 2Z" /></svg
+                  ><span>B−</span>
+                </li>
+                <li data-group="B+">
+                  <svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 2C28 14 37 23 37 32a17 17 0 0 1-34 0C3 23 12 14 20 2Z" /></svg
+                  ><span>B+</span>
+                </li>
+                <li data-group="AB-">
+                  <svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 2C28 14 37 23 37 32a17 17 0 0 1-34 0C3 23 12 14 20 2Z" /></svg
+                  ><span>AB−</span>
+                </li>
+                <li data-group="AB+">
+                  <svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 2C28 14 37 23 37 32a17 17 0 0 1-34 0C3 23 12 14 20 2Z" /></svg
+                  ><span>AB+</span>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h3><b data-picked>O+</b> can receive from</h3>
+              <ul class="drop-row" data-row="takes">
+                <li data-group="O-">
+                  <svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 2C28 14 37 23 37 32a17 17 0 0 1-34 0C3 23 12 14 20 2Z" /></svg
+                  ><span>O−</span>
+                </li>
+                <li data-group="O+">
+                  <svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 2C28 14 37 23 37 32a17 17 0 0 1-34 0C3 23 12 14 20 2Z" /></svg
+                  ><span>O+</span>
+                </li>
+                <li data-group="A-">
+                  <svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 2C28 14 37 23 37 32a17 17 0 0 1-34 0C3 23 12 14 20 2Z" /></svg
+                  ><span>A−</span>
+                </li>
+                <li data-group="A+">
+                  <svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 2C28 14 37 23 37 32a17 17 0 0 1-34 0C3 23 12 14 20 2Z" /></svg
+                  ><span>A+</span>
+                </li>
+                <li data-group="B-">
+                  <svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 2C28 14 37 23 37 32a17 17 0 0 1-34 0C3 23 12 14 20 2Z" /></svg
+                  ><span>B−</span>
+                </li>
+                <li data-group="B+">
+                  <svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 2C28 14 37 23 37 32a17 17 0 0 1-34 0C3 23 12 14 20 2Z" /></svg
+                  ><span>B+</span>
+                </li>
+                <li data-group="AB-">
+                  <svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 2C28 14 37 23 37 32a17 17 0 0 1-34 0C3 23 12 14 20 2Z" /></svg
+                  ><span>AB−</span>
+                </li>
+                <li data-group="AB+">
+                  <svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 2C28 14 37 23 37 32a17 17 0 0 1-34 0C3 23 12 14 20 2Z" /></svg
+                  ><span>AB+</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="explorer-foot">
+              <p id="explorer-note"></p>
+              <a class="button" id="explorer-link" href="/requests">See requests</a>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section class="explorer container section" aria-labelledby="explorer-title">
-        <div class="explorer-intro">
-          <h2 id="explorer-title">Who can your blood help?</h2>
-          <p>Pick a blood group to see who it can go to, and who it can come from.</p>
-          <fieldset class="explorer-pick">
-            <legend class="visually-hidden">Blood group</legend>
-            <label><input type="radio" name="explore" value="O-" /><span>O−</span></label
-            ><label><input type="radio" name="explore" value="O+" checked /><span>O+</span></label
-            ><label><input type="radio" name="explore" value="A-" /><span>A−</span></label
-            ><label><input type="radio" name="explore" value="A+" /><span>A+</span></label
-            ><label><input type="radio" name="explore" value="B-" /><span>B−</span></label
-            ><label><input type="radio" name="explore" value="B+" /><span>B+</span></label
-            ><label><input type="radio" name="explore" value="AB-" /><span>AB−</span></label
-            ><label><input type="radio" name="explore" value="AB+" /><span>AB+</span></label>
-          </fieldset>
-        </div>
-        <div class="explorer-result" aria-live="polite">
-          <div>
-            <h3><b data-picked>O+</b> can give to</h3>
-            <ul class="drop-row" data-row="gives">
-              <li data-group="O-">
-                <svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 2C28 14 37 23 37 32a17 17 0 0 1-34 0C3 23 12 14 20 2Z" /></svg
-                ><span>O−</span>
-              </li>
-              <li data-group="O+">
-                <svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 2C28 14 37 23 37 32a17 17 0 0 1-34 0C3 23 12 14 20 2Z" /></svg
-                ><span>O+</span>
-              </li>
-              <li data-group="A-">
-                <svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 2C28 14 37 23 37 32a17 17 0 0 1-34 0C3 23 12 14 20 2Z" /></svg
-                ><span>A−</span>
-              </li>
-              <li data-group="A+">
-                <svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 2C28 14 37 23 37 32a17 17 0 0 1-34 0C3 23 12 14 20 2Z" /></svg
-                ><span>A+</span>
-              </li>
-              <li data-group="B-">
-                <svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 2C28 14 37 23 37 32a17 17 0 0 1-34 0C3 23 12 14 20 2Z" /></svg
-                ><span>B−</span>
-              </li>
-              <li data-group="B+">
-                <svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 2C28 14 37 23 37 32a17 17 0 0 1-34 0C3 23 12 14 20 2Z" /></svg
-                ><span>B+</span>
-              </li>
-              <li data-group="AB-">
-                <svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 2C28 14 37 23 37 32a17 17 0 0 1-34 0C3 23 12 14 20 2Z" /></svg
-                ><span>AB−</span>
-              </li>
-              <li data-group="AB+">
-                <svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 2C28 14 37 23 37 32a17 17 0 0 1-34 0C3 23 12 14 20 2Z" /></svg
-                ><span>AB+</span>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h3><b data-picked>O+</b> can receive from</h3>
-            <ul class="drop-row" data-row="takes">
-              <li data-group="O-">
-                <svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 2C28 14 37 23 37 32a17 17 0 0 1-34 0C3 23 12 14 20 2Z" /></svg
-                ><span>O−</span>
-              </li>
-              <li data-group="O+">
-                <svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 2C28 14 37 23 37 32a17 17 0 0 1-34 0C3 23 12 14 20 2Z" /></svg
-                ><span>O+</span>
-              </li>
-              <li data-group="A-">
-                <svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 2C28 14 37 23 37 32a17 17 0 0 1-34 0C3 23 12 14 20 2Z" /></svg
-                ><span>A−</span>
-              </li>
-              <li data-group="A+">
-                <svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 2C28 14 37 23 37 32a17 17 0 0 1-34 0C3 23 12 14 20 2Z" /></svg
-                ><span>A+</span>
-              </li>
-              <li data-group="B-">
-                <svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 2C28 14 37 23 37 32a17 17 0 0 1-34 0C3 23 12 14 20 2Z" /></svg
-                ><span>B−</span>
-              </li>
-              <li data-group="B+">
-                <svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 2C28 14 37 23 37 32a17 17 0 0 1-34 0C3 23 12 14 20 2Z" /></svg
-                ><span>B+</span>
-              </li>
-              <li data-group="AB-">
-                <svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 2C28 14 37 23 37 32a17 17 0 0 1-34 0C3 23 12 14 20 2Z" /></svg
-                ><span>AB−</span>
-              </li>
-              <li data-group="AB+">
-                <svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 2C28 14 37 23 37 32a17 17 0 0 1-34 0C3 23 12 14 20 2Z" /></svg
-                ><span>AB+</span>
-              </li>
-            </ul>
-          </div>
-
-          <p id="explorer-note"></p>
-          <a class="button" id="explorer-link" href="/requests">See requests</a>
-        </div>
-      </section>
-
-      <section class="section how" aria-labelledby="how-title">
+      <section class="how" aria-labelledby="how-title">
         <div class="container">
           <h2 id="how-title">How it works</h2>
           <ol class="steps">
             <li>
-              <img src="/images/blood-request.webp" width="400" height="315" alt="" loading="lazy" />
               <h3>Someone asks</h3>
               <p>A family or hospital says which group, how many units and where.</p>
             </li>
             <li>
-              <img src="/images/search-donors.webp" width="359" height="356" alt="" loading="lazy" />
               <h3>Donors are matched</h3>
               <p>Nearby donors with compatible blood who are ready to give get an alert.</p>
             </li>
             <li>
-              <img src="/images/donate-blood.webp" width="449" height="328" alt="" loading="lazy" />
               <h3>One donor, one unit</h3>
               <p>A donor offers, both sides see each other's number and agree on a time.</p>
             </li>
             <li>
-              <img src="/images/donation-history.webp" width="411" height="370" alt="" loading="lazy" />
               <h3>The bag fills up</h3>
               <p>Each confirmed donation fills the request until it is complete.</p>
             </li>
@@ -221,14 +217,14 @@
         </div>
       </section>
 
-      <section class="section container closing">
+      <section class="container closing">
         <img src="/images/mascot.webp" width="270" height="285" alt="" loading="lazy" />
         <div>
           <h2 id="totals">Every donor here chose to help someone they never met</h2>
           <p>Phone numbers stay private until a donor offers to help.</p>
-          <div class="actions">
-            <a class="button" href="/can-i-donate">Check if I can donate</a><a class="button button-quiet" href="/community">Meet the donors</a>
-          </div>
+        </div>
+        <div class="actions">
+          <a class="button" href="/can-i-donate">Check if I can donate</a><a class="button button-quiet" href="/community">Meet the donors</a>
         </div>
       </section>
     </main>
