@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Can I donate? | BloodLink</title>
+    <meta name="description" content="BloodLink connects blood donors with patients and hospitals who need them." />
+    <meta name="theme-color" content="#8b0707" />
+    <link rel="icon" href="/images/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/overlock-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/css/style.css" />
+    <script type="module" src="/js/pages/can-i-donate.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <!-- js/layout.js fills the menu, the Home bar and the footer on every page -->
+    <header id="site-header" class="site-header"></header>
+    <nav id="page-bar" class="page-bar" aria-label="Back and home"></nav>
+
+    <main id="main" tabindex="-1">
+      <div class="container page narrow">
+        <h1>Can I donate blood?</h1>
+        <p class="lead">Answer a few quick questions. Your answers stay on this device and are not saved.</p>
+        <form id="checker" class="panel" novalidate>
+          <fieldset class="field" aria-describedby="age-error">
+            <legend>Are you between 18 and 65 years old?</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="age" value="yes" required /><span>Yes</span></label
+              ><label class="choice"><input type="radio" name="age" value="no" required /><span>No</span></label>
+            </div>
+
+            <p class="field-error" id="age-error"></p>
+          </fieldset>
+
+          <fieldset class="field" aria-describedby="weight-error">
+            <legend>Do you weigh at least 50 kg?</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="weight" value="yes" required /><span>Yes</span></label
+              ><label class="choice"><input type="radio" name="weight" value="no" required /><span>No</span></label>
+            </div>
+
+            <p class="field-error" id="weight-error"></p>
+          </fieldset>
+
+          <fieldset class="field" aria-describedby="well-error">
+            <legend>Do you feel well today, with no cold, flu, sore throat or other infection?</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="well" value="yes" required /><span>Yes</span></label
+              ><label class="choice"><input type="radio" name="well" value="no" required /><span>No</span></label>
+            </div>
+
+            <p class="field-error" id="well-error"></p>
+          </fieldset>
+
+          <fieldset class="field" aria-describedby="dentist-error">
+            <legend>Have you had minor dental work in the last 24 hours, or major dental work in the last month?</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="dentist" value="yes" required /><span>Yes</span></label
+              ><label class="choice"><input type="radio" name="dentist" value="no" required /><span>No</span></label>
+            </div>
+
+            <p class="field-error" id="dentist-error"></p>
+          </fieldset>
+
+          <fieldset class="field" aria-describedby="tattoo-error">
+            <legend>Have you had a tattoo or piercing in the last 6 months?</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="tattoo" value="yes" required /><span>Yes</span></label
+              ><label class="choice"><input type="radio" name="tattoo" value="no" required /><span>No</span></label>
+            </div>
+
+            <p class="field-error" id="tattoo-error"></p>
+          </fieldset>
+
+          <fieldset class="field" aria-describedby="pregnant-error">
+            <legend>Are you pregnant or breastfeeding, or have you had a baby in the last 9 months?</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="pregnant" value="yes" required /><span>Yes</span></label
+              ><label class="choice"><input type="radio" name="pregnant" value="no" required /><span>No</span></label>
+            </div>
+
+            <p class="field-error" id="pregnant-error"></p>
+          </fieldset>
+
+          <fieldset class="field" aria-describedby="recent-error">
+            <legend>Have you given blood in the last 16 weeks (12 weeks for men)?</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="recent" value="yes" required /><span>Yes</span></label
+              ><label class="choice"><input type="radio" name="recent" value="no" required /><span>No</span></label>
+            </div>
+
+            <p class="field-error" id="recent-error"></p>
+          </fieldset>
+
+          <button class="button" type="submit">Check my answers</button>
+        </form>
+        <section id="checker-result" class="panel" tabindex="-1" hidden>
+          <h2></h2>
+          <ul></ul>
+          <div class="actions">
+            <a class="button" id="checker-next" href="/register/donor">Become a donor</a
+            ><button class="button button-quiet" type="button" id="checker-again">Start again</button>
+          </div>
+        </section>
+        <p class="source">
+          Based on <a href="https://www.who.int/campaigns/world-blood-donor-day/who-can-give-blood">World Health Organization guidance</a>. The time
+          between donations follows <a href="https://www.blood.co.uk/who-can-give-blood">NHS Blood and Transplant</a>. This is a quick guide, not
+          medical advice. Medicines, travel and health conditions can also matter, and staff will check you before you donate.
+        </p>
+      </div>
+    </main>
+
+    <footer id="site-footer" class="site-footer"></footer>
+    <noscript><p class="container">BloodLink needs JavaScript. Please turn it on in your browser and reload the page.</p></noscript>
+  </body>
+</html>

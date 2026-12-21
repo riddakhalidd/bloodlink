@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin | BloodLink</title>
+    <meta name="description" content="BloodLink connects blood donors with patients and hospitals who need them." />
+    <meta name="theme-color" content="#8b0707" />
+    <link rel="icon" href="/images/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/overlock-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/css/style.css" />
+    <script type="module" src="/js/pages/admin.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <!-- js/layout.js fills the menu, the Home bar and the footer on every page -->
+    <header id="site-header" class="site-header"></header>
+    <nav id="page-bar" class="page-bar" aria-label="Back and home"></nav>
+
+    <main id="main" tabindex="-1" aria-busy="true">
+      <div class="container page">
+        <h1>Admin</h1>
+        <dl class="numbers">
+          <div>
+            <dt>Hospitals to verify</dt>
+            <dd data-number="unverified">–</dd>
+          </div>
+          <div>
+            <dt>Password requests</dt>
+            <dd data-number="resets">–</dd>
+          </div>
+          <div>
+            <dt>Open requests</dt>
+            <dd data-number="open_requests">–</dd>
+          </div>
+          <div>
+            <dt>Donors</dt>
+            <dd data-number="donors">–</dd>
+          </div>
+        </dl>
+        <form id="filters" class="filters" action="/admin">
+          <div class="field grow">
+            <label for="q">Search accounts</label><input id="q" name="q" type="search" placeholder="Name, phone or city" />
+          </div>
+          <div class="field">
+            <label for="show">Show</label
+            ><select id="show" name="show">
+              <option value="">Everyone</option>
+              <option value="hospitals">Hospitals</option>
+              <option value="people">People</option>
+              <option value="resets">Password requests</option>
+              <option value="blocked">Blocked</option>
+            </select>
+          </div>
+          <a class="button button-quiet" href="/admin">Clear</a>
+        </form>
+        <section id="results" aria-live="polite" aria-label="Results"><p class="count">Loading…</p></section>
+      </div>
+    </main>
+
+    <footer id="site-footer" class="site-footer"></footer>
+    <noscript><p class="container">BloodLink needs JavaScript. Please turn it on in your browser and reload the page.</p></noscript>
+  </body>
+</html>

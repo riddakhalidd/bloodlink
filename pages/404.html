@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Page not found | BloodLink</title>
+    <meta name="description" content="BloodLink connects blood donors with patients and hospitals who need them." />
+    <meta name="theme-color" content="#8b0707" />
+    <link rel="icon" href="/images/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/overlock-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/css/style.css" />
+    <script type="module" src="/js/pages/simple.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <!-- js/layout.js fills the menu, the Home bar and the footer on every page -->
+    <header id="site-header" class="site-header"></header>
+    <nav id="page-bar" class="page-bar" aria-label="Back and home"></nav>
+
+    <main id="main" tabindex="-1">
+      <div class="container page">
+        <div class="empty">
+          <img src="/images/mascot.webp" width="270" height="285" alt="" />
+          <h1>We could not find that page</h1>
+          <p>The link may be old, the address may have a typo, or the request was removed.</p>
+          <div class="actions"><a class="button" href="/">Go to home</a><a class="button button-quiet" href="/requests">See requests</a></div>
+        </div>
+      </div>
+    </main>
+
+    <footer id="site-footer" class="site-footer"></footer>
+    <noscript><p class="container">BloodLink needs JavaScript. Please turn it on in your browser and reload the page.</p></noscript>
+  </body>
+</html>

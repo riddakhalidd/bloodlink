@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BloodLink | Connecting blood donors with those in need</title>
+    <meta name="description" content="BloodLink connects blood donors with patients and hospitals who need them." />
+    <meta name="theme-color" content="#8b0707" />
+    <link rel="icon" href="/images/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/overlock-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/css/style.css" />
+    <script type="module" src="/js/pages/home.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <!-- js/layout.js fills the menu, the Home bar and the footer on every page -->
+    <header id="site-header" class="site-header"></header>
+
+    <main id="main" tabindex="-1" aria-busy="true">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-text">
+            <h1>From one life to another.</h1>
+            <p>BloodLink connects patients and hospitals with blood donors, because every donation is a chance to save a life.</p>
+            <div class="actions">
+              <a class="button button-big" id="ask-link" href="/requests/new">Request blood</a>
+              <a class="button button-big button-quiet" id="give-link" href="/register/donor">Become a donor</a>
+            </div>
+          </div>
+          <!-- The donor's arm and the open hands move together, the tube draws a heart between them, then the bag fills. -->
+          <svg
+            class="hero-art"
+            viewBox="-30 0 735 1180"
+            role="img"
+            aria-label="A donor's arm and two open hands come together. The tube between them forms a heart, and a blood bag fills up."
+          >
+            <g class="art-tube">
+              <path
+                class="tube-edge tube-b"
+                pathLength="100"
+                d="M300 384C297.8 381.5 291.0 374.5 287.0 369.0C283.0 363.5 279.2 357.5 276.0 351.0C272.8 344.5 270.0 337.7 268.0 330.0C266.0 322.3 264.3 312.7 264.0 305.0C263.7 297.3 264.2 290.7 266.0 284.0C267.8 277.3 270.8 270.0 275.0 265.0C279.2 260.0 285.0 256.5 291.0 254.0C297.0 251.5 304.5 249.5 311.0 250.0C317.5 250.5 323.7 253.0 330.0 257.0C336.3 261.0 345.8 271.2 349.0 274.0C352.2 271.3 361.7 261.5 368.0 258.0C374.3 254.5 380.8 253.3 387.0 253.0C393.2 252.7 399.3 253.7 405.0 256.0C410.7 258.3 416.5 262.5 421.0 267.0C425.5 271.5 429.5 277.0 432.0 283.0C434.5 289.0 435.7 296.0 436.0 303.0C436.3 310.0 435.5 318.3 434.0 325.0C432.5 331.7 430.0 337.2 427.0 343.0C424.0 348.8 420.5 354.2 416.0 360.0C411.5 365.8 405.7 372.3 400.0 378.0C394.3 383.7 388.0 389.2 382.0 394.0C376.0 398.8 370.0 402.8 364.0 407.0C358.0 411.2 351.7 415.0 346.0 419.0C340.3 423.0 335.0 426.3 330.0 431.0C325.0 435.7 319.7 441.3 316.0 447.0C312.3 452.7 310.2 459.2 308.0 465.0C305.8 470.8 304.2 476.2 303.0 482.0C301.8 487.8 301.3 497.0 301.0 500.0"
+              />
+              <path
+                class="tube-red tube-b"
+                pathLength="100"
+                d="M300 384C297.8 381.5 291.0 374.5 287.0 369.0C283.0 363.5 279.2 357.5 276.0 351.0C272.8 344.5 270.0 337.7 268.0 330.0C266.0 322.3 264.3 312.7 264.0 305.0C263.7 297.3 264.2 290.7 266.0 284.0C267.8 277.3 270.8 270.0 275.0 265.0C279.2 260.0 285.0 256.5 291.0 254.0C297.0 251.5 304.5 249.5 311.0 250.0C317.5 250.5 323.7 253.0 330.0 257.0C336.3 261.0 345.8 271.2 349.0 274.0C352.2 271.3 361.7 261.5 368.0 258.0C374.3 254.5 380.8 253.3 387.0 253.0C393.2 252.7 399.3 253.7 405.0 256.0C410.7 258.3 416.5 262.5 421.0 267.0C425.5 271.5 429.5 277.0 432.0 283.0C434.5 289.0 435.7 296.0 436.0 303.0C436.3 310.0 435.5 318.3 434.0 325.0C432.5 331.7 430.0 337.2 427.0 343.0C424.0 348.8 420.5 354.2 416.0 360.0C411.5 365.8 405.7 372.3 400.0 378.0C394.3 383.7 388.0 389.2 382.0 394.0C376.0 398.8 370.0 402.8 364.0 407.0C358.0 411.2 351.7 415.0 346.0 419.0C340.3 423.0 335.0 426.3 330.0 431.0C325.0 435.7 319.7 441.3 316.0 447.0C312.3 452.7 310.2 459.2 308.0 465.0C305.8 470.8 304.2 476.2 303.0 482.0C301.8 487.8 301.3 497.0 301.0 500.0"
+              />
+            </g>
+            <image class="art-arm" href="/images/hero-arm.webp" x="-30" y="0" width="735" height="1240" />
+            <g class="art-tube">
+              <path
+                class="tube-edge tube-a"
+                pathLength="100"
+                d="M558 222C557.2 225.0 557.2 231.7 556.0 240.0C554.8 248.3 553.5 258.7 550.0 272.0C546.5 285.3 540.3 306.3 535.0 320.0C529.7 333.7 524.3 343.8 518.0 354.0C511.7 364.2 504.0 373.3 497.0 381.0C490.0 388.7 483.8 394.2 476.0 400.0C468.2 405.8 459.3 411.5 450.0 416.0C440.7 420.5 430.5 424.4 420.0 427.0C409.5 429.6 396.2 431.3 387.0 431.5C377.8 431.7 371.7 429.7 365.0 428.0C358.3 426.3 352.8 424.3 347.0 421.5C341.2 418.7 335.3 414.8 330.0 411.0C324.7 407.2 320.0 403.5 315.0 399.0C310.0 394.5 304.7 389.0 300.0 384.0C295.3 379.0 289.2 371.5 287.0 369.0"
+              />
+              <path
+                class="tube-red tube-a"
+                pathLength="100"
+                d="M558 222C557.2 225.0 557.2 231.7 556.0 240.0C554.8 248.3 553.5 258.7 550.0 272.0C546.5 285.3 540.3 306.3 535.0 320.0C529.7 333.7 524.3 343.8 518.0 354.0C511.7 364.2 504.0 373.3 497.0 381.0C490.0 388.7 483.8 394.2 476.0 400.0C468.2 405.8 459.3 411.5 450.0 416.0C440.7 420.5 430.5 424.4 420.0 427.0C409.5 429.6 396.2 431.3 387.0 431.5C377.8 431.7 371.7 429.7 365.0 428.0C358.3 426.3 352.8 424.3 347.0 421.5C341.2 418.7 335.3 414.8 330.0 411.0C324.7 407.2 320.0 403.5 315.0 399.0C310.0 394.5 304.7 389.0 300.0 384.0C295.3 379.0 289.2 371.5 287.0 369.0"
+              />
+              <path
+                class="tube-flow flow-a"
+                pathLength="100"
+                d="M558 222C557.2 225.0 557.2 231.7 556.0 240.0C554.8 248.3 553.5 258.7 550.0 272.0C546.5 285.3 540.3 306.3 535.0 320.0C529.7 333.7 524.3 343.8 518.0 354.0C511.7 364.2 504.0 373.3 497.0 381.0C490.0 388.7 483.8 394.2 476.0 400.0C468.2 405.8 459.3 411.5 450.0 416.0C440.7 420.5 430.5 424.4 420.0 427.0C409.5 429.6 396.2 431.3 387.0 431.5C377.8 431.7 371.7 429.7 365.0 428.0C358.3 426.3 352.8 424.3 347.0 421.5C341.2 418.7 335.3 414.8 330.0 411.0C324.7 407.2 320.0 403.5 315.0 399.0C310.0 394.5 304.7 389.0 300.0 384.0C295.3 379.0 289.2 371.5 287.0 369.0"
+              />
+              <path
+                class="tube-flow flow-b"
+                pathLength="100"
+                d="M300 384C297.8 381.5 291.0 374.5 287.0 369.0C283.0 363.5 279.2 357.5 276.0 351.0C272.8 344.5 270.0 337.7 268.0 330.0C266.0 322.3 264.3 312.7 264.0 305.0C263.7 297.3 264.2 290.7 266.0 284.0C267.8 277.3 270.8 270.0 275.0 265.0C279.2 260.0 285.0 256.5 291.0 254.0C297.0 251.5 304.5 249.5 311.0 250.0C317.5 250.5 323.7 253.0 330.0 257.0C336.3 261.0 345.8 271.2 349.0 274.0C352.2 271.3 361.7 261.5 368.0 258.0C374.3 254.5 380.8 253.3 387.0 253.0C393.2 252.7 399.3 253.7 405.0 256.0C410.7 258.3 416.5 262.5 421.0 267.0C425.5 271.5 429.5 277.0 432.0 283.0C434.5 289.0 435.7 296.0 436.0 303.0C436.3 310.0 435.5 318.3 434.0 325.0C432.5 331.7 430.0 337.2 427.0 343.0C424.0 348.8 420.5 354.2 416.0 360.0C411.5 365.8 405.7 372.3 400.0 378.0C394.3 383.7 388.0 389.2 382.0 394.0C376.0 398.8 370.0 402.8 364.0 407.0C358.0 411.2 351.7 415.0 346.0 419.0C340.3 423.0 335.0 426.3 330.0 431.0C325.0 435.7 319.7 441.3 316.0 447.0C312.3 452.7 310.2 459.2 308.0 465.0C305.8 470.8 304.2 476.2 303.0 482.0C301.8 487.8 301.3 497.0 301.0 500.0"
+              />
+            </g>
+            <g class="art-hands">
+              <image href="/images/hero-hands.webp" x="-30" y="0" width="735" height="1240" />
+              <image class="art-red" href="/images/hero-red.webp" x="-30" y="0" width="735" height="1240" />
+            </g>
+            <path
+              class="art-shine"
+              d="M56 571l37 41M56 606l27 23M132 532l18 43M122 555l17 30M159 548l5 24M344 616l28-22M350 625l27-15M350 633l64-21M357 657l37-4"
+            />
+          </svg>
+        </div>
+        <svg class="hero-curve" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path d="M0 80V72Q720-64 1440 72V80Z" />
+        </svg>
+      </section>
+
+      <section class="needed" aria-labelledby="needed-title">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="needed-title">Needed most urgently</h2>
+            <a href="/requests">See all open requests</a>
+          </div>
+          <div id="urgent"><p class="on-red">Loading requests…</p></div>
+        </div>
+      </section>
+
+      <section class="explorer container section" aria-labelledby="explorer-title">
+        <div class="explorer-intro">
+          <h2 id="explorer-title">Who can your blood help?</h2>
+          <p>Pick a blood group to see who it can go to, and who it can come from.</p>
+          <fieldset class="explorer-pick">
+            <legend class="visually-hidden">Blood group</legend>
+            <label><input type="radio" name="explore" value="O-" /><span>O−</span></label
+            ><label><input type="radio" name="explore" value="O+" checked /><span>O+</span></label
+            ><label><input type="radio" name="explore" value="A-" /><span>A−</span></label
+            ><label><input type="radio" name="explore" value="A+" /><span>A+</span></label
+            ><label><input type="radio" name="explore" value="B-" /><span>B−</span></label
+            ><label><input type="radio" name="explore" value="B+" /><span>B+</span></label
+            ><label><input type="radio" name="explore" value="AB-" /><span>AB−</span></label
+            ><label><input type="radio" name="explore" value="AB+" /><span>AB+</span></label>
+          </fieldset>
+        </div>
+        <div class="explorer-result" aria-live="polite">
+          <div>
+            <h3><b data-picked>O+</b> can give to</h3>
+            <ul class="drop-row" data-row="gives">
+              <li data-group="O-">
+                <svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 2C28 14 37 23 37 32a17 17 0 0 1-34 0C3 23 12 14 20 2Z" /></svg
+                ><span>O−</span>
+              </li>
+              <li data-group="O+">
+                <svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 2C28 14 37 23 37 32a17 17 0 0 1-34 0C3 23 12 14 20 2Z" /></svg
+                ><span>O+</span>
+              </li>
+              <li data-group="A-">
+                <svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 2C28 14 37 23 37 32a17 17 0 0 1-34 0C3 23 12 14 20 2Z" /></svg
+                ><span>A−</span>
+              </li>
+              <li data-group="A+">
+                <svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 2C28 14 37 23 37 32a17 17 0 0 1-34 0C3 23 12 14 20 2Z" /></svg
+                ><span>A+</span>
+              </li>
+              <li data-group="B-">
+                <svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 2C28 14 37 23 37 32a17 17 0 0 1-34 0C3 23 12 14 20 2Z" /></svg
+                ><span>B−</span>
+              </li>
+              <li data-group="B+">
+                <svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 2C28 14 37 23 37 32a17 17 0 0 1-34 0C3 23 12 14 20 2Z" /></svg
+                ><span>B+</span>
+              </li>
+              <li data-group="AB-">
+                <svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 2C28 14 37 23 37 32a17 17 0 0 1-34 0C3 23 12 14 20 2Z" /></svg
+                ><span>AB−</span>
+              </li>
+              <li data-group="AB+">
+                <svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 2C28 14 37 23 37 32a17 17 0 0 1-34 0C3 23 12 14 20 2Z" /></svg
+                ><span>AB+</span>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3><b data-picked>O+</b> can receive from</h3>
+            <ul class="drop-row" data-row="takes">
+              <li data-group="O-">
+                <svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 2C28 14 37 23 37 32a17 17 0 0 1-34 0C3 23 12 14 20 2Z" /></svg
+                ><span>O−</span>
+              </li>
+              <li data-group="O+">
+                <svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 2C28 14 37 23 37 32a17 17 0 0 1-34 0C3 23 12 14 20 2Z" /></svg
+                ><span>O+</span>
+              </li>
+              <li data-group="A-">
+                <svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 2C28 14 37 23 37 32a17 17 0 0 1-34 0C3 23 12 14 20 2Z" /></svg
+                ><span>A−</span>
+              </li>
+              <li data-group="A+">
+                <svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 2C28 14 37 23 37 32a17 17 0 0 1-34 0C3 23 12 14 20 2Z" /></svg
+                ><span>A+</span>
+              </li>
+              <li data-group="B-">
+                <svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 2C28 14 37 23 37 32a17 17 0 0 1-34 0C3 23 12 14 20 2Z" /></svg
+                ><span>B−</span>
+              </li>
+              <li data-group="B+">
+                <svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 2C28 14 37 23 37 32a17 17 0 0 1-34 0C3 23 12 14 20 2Z" /></svg
+                ><span>B+</span>
+              </li>
+              <li data-group="AB-">
+                <svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 2C28 14 37 23 37 32a17 17 0 0 1-34 0C3 23 12 14 20 2Z" /></svg
+                ><span>AB−</span>
+              </li>
+              <li data-group="AB+">
+                <svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 2C28 14 37 23 37 32a17 17 0 0 1-34 0C3 23 12 14 20 2Z" /></svg
+                ><span>AB+</span>
+              </li>
+            </ul>
+          </div>
+
+          <p id="explorer-note"></p>
+          <a class="button" id="explorer-link" href="/requests">See requests</a>
+        </div>
+      </section>
+
+      <section class="section how" aria-labelledby="how-title">
+        <div class="container">
+          <h2 id="how-title">How it works</h2>
+          <ol class="steps">
+            <li>
+              <img src="/images/blood-request.webp" width="400" height="315" alt="" loading="lazy" />
+              <h3>Someone asks</h3>
+              <p>A family or hospital says which group, how many units and where.</p>
+            </li>
+            <li>
+              <img src="/images/search-donors.webp" width="359" height="356" alt="" loading="lazy" />
+              <h3>Donors are matched</h3>
+              <p>Nearby donors with compatible blood who are ready to give get an alert.</p>
+            </li>
+            <li>
+              <img src="/images/donate-blood.webp" width="449" height="328" alt="" loading="lazy" />
+              <h3>One donor, one unit</h3>
+              <p>A donor offers, both sides see each other's number and agree on a time.</p>
+            </li>
+            <li>
+              <img src="/images/donation-history.webp" width="411" height="370" alt="" loading="lazy" />
+              <h3>The bag fills up</h3>
+              <p>Each confirmed donation fills the request until it is complete.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section container closing">
+        <img src="/images/mascot.webp" width="270" height="285" alt="" loading="lazy" />
+        <div>
+          <h2 id="totals">Every donor here chose to help someone they never met</h2>
+          <p>Phone numbers stay private until a donor offers to help.</p>
+          <div class="actions">
+            <a class="button" href="/can-i-donate">Check if I can donate</a><a class="button button-quiet" href="/community">Meet the donors</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="site-footer" class="site-footer"></footer>
+    <noscript><p class="container">BloodLink needs JavaScript. Please turn it on in your browser and reload the page.</p></noscript>
+  </body>
+</html>

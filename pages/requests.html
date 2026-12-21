@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Blood requests | BloodLink</title>
+    <meta name="description" content="BloodLink connects blood donors with patients and hospitals who need them." />
+    <meta name="theme-color" content="#8b0707" />
+    <link rel="icon" href="/images/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/overlock-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/css/style.css" />
+    <script type="module" src="/js/pages/requests.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <!-- js/layout.js fills the menu, the Home bar and the footer on every page -->
+    <header id="site-header" class="site-header"></header>
+    <nav id="page-bar" class="page-bar" aria-label="Back and home"></nav>
+
+    <main id="main" tabindex="-1" aria-busy="true">
+      <div class="container page">
+        <div class="page-head">
+          <h1>Blood requests</h1>
+          <a class="button" href="/requests/new">Request blood</a>
+        </div>
+        <form id="filters" class="filters" action="/requests">
+          <div class="field">
+            <label for="group">Blood group</label
+            ><select id="group" name="group">
+              <option value="">Any group</option>
+              <option>O-</option>
+              <option>O+</option>
+              <option>A-</option>
+              <option>A+</option>
+              <option>B-</option>
+              <option>B+</option>
+              <option>AB-</option>
+              <option>AB+</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="city">City</label><input id="city" name="city" list="cities" placeholder="Any city" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="within">Needed within</label
+            ><select id="within" name="within">
+              <option value="">Any time</option>
+              <option value="1">1 day</option>
+              <option value="3">3 days</option>
+              <option value="7">7 days</option>
+            </select>
+          </div>
+          <label class="check" id="match-only" hidden><input type="checkbox" name="match" value="1" /> Only ones I can help</label
+          ><a class="button button-quiet" href="/requests">Clear</a>
+        </form>
+        <section id="results" aria-live="polite" aria-label="Results"><p class="count">Loading…</p></section>
+      </div>
+    </main>
+
+    <footer id="site-footer" class="site-footer"></footer>
+    <noscript><p class="container">BloodLink needs JavaScript. Please turn it on in your browser and reload the page.</p></noscript>
+  </body>
+</html>

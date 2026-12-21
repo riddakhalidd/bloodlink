@@ -1,0 +1,22 @@
+{
+  "name": "bloodlink",
+  "version": "3.0.0",
+  "description": "BloodLink - connecting blood donors, patients and hospitals",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "reset": "node --env-file=.env config/setup.js"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0",
+    "mysql2": "^3.27.0"
+  },
+  "engines": {
+    "node": ">=20.6"
+  }
+}

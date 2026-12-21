@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Register as a donor | BloodLink</title>
+    <meta name="description" content="BloodLink connects blood donors with patients and hospitals who need them." />
+    <meta name="theme-color" content="#8b0707" />
+    <link rel="icon" href="/images/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/overlock-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/css/style.css" />
+    <script type="module" src="/js/pages/simple.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <!-- js/layout.js fills the menu, the Home bar and the footer on every page -->
+    <header id="site-header" class="site-header"></header>
+    <nav id="page-bar" class="page-bar" aria-label="Back and home"></nav>
+
+    <main id="main" tabindex="-1">
+      <div class="container page narrow">
+        <h1>Register as a donor</h1>
+        <form class="panel form-grid" data-api="/api/register/donor" novalidate>
+          <h2>About you</h2>
+
+          <div class="field">
+            <label for="name">Full name</label>
+
+            <input type="text" value="" id="name" name="name" aria-describedby="name-error" maxlength="100" autocomplete="name" required />
+
+            <p class="field-error" id="name-error"></p>
+          </div>
+
+          <div class="field half">
+            <label for="cnic">CNIC number</label>
+
+            <input
+              type="text"
+              value=""
+              id="cnic"
+              name="cnic"
+              aria-describedby="cnic-hint cnic-error"
+              inputmode="numeric"
+              autocomplete="off"
+              placeholder="12345-1234567-1"
+              data-mask="cnic"
+              required
+            />
+
+            <p class="hint" id="cnic-hint">Never shown to anyone else.</p>
+            <p class="field-error" id="cnic-error"></p>
+          </div>
+
+          <div class="field half">
+            <label for="city">City</label>
+
+            <input
+              type="text"
+              value=""
+              id="city"
+              name="city"
+              aria-describedby="city-error"
+              maxlength="50"
+              list="cities"
+              autocomplete="off"
+              required
+            />
+
+            <p class="field-error" id="city-error"></p>
+          </div>
+
+          <h2>About your blood</h2>
+          <fieldset class="field" aria-describedby="blood_group-hint blood_group-error">
+            <legend>Blood group</legend>
+            <div class="choices drops">
+              <label class="choice"><input type="radio" name="blood_group" value="O-" required /><span>O-</span></label
+              ><label class="choice"><input type="radio" name="blood_group" value="O+" required /><span>O+</span></label
+              ><label class="choice"><input type="radio" name="blood_group" value="A-" required /><span>A-</span></label
+              ><label class="choice"><input type="radio" name="blood_group" value="A+" required /><span>A+</span></label
+              ><label class="choice"><input type="radio" name="blood_group" value="B-" required /><span>B-</span></label
+              ><label class="choice"><input type="radio" name="blood_group" value="B+" required /><span>B+</span></label
+              ><label class="choice"><input type="radio" name="blood_group" value="AB-" required /><span>AB-</span></label
+              ><label class="choice"><input type="radio" name="blood_group" value="AB+" required /><span>AB+</span></label
+              ><label class="choice"><input type="radio" name="blood_group" value="unknown" required /><span>Not sure</span></label>
+            </div>
+
+            <p class="hint" id="blood_group-hint">Not sure? You can join now and add it after a blood test.</p>
+            <p class="field-error" id="blood_group-error"></p>
+          </fieldset>
+
+          <fieldset class="field" aria-describedby="gender-hint gender-error">
+            <legend>Gender</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="gender" value="male" required /><span>Male</span></label
+              ><label class="choice"><input type="radio" name="gender" value="female" required /><span>Female</span></label
+              ><label class="choice"><input type="radio" name="gender" value="other" required /><span>Other</span></label>
+            </div>
+
+            <p class="hint" id="gender-hint">Sets the safe rest time between donations.</p>
+            <p class="field-error" id="gender-error"></p>
+          </fieldset>
+
+          <div class="field half">
+            <label for="dob">Date of birth</label>
+
+            <input
+              type="date"
+              value=""
+              id="dob"
+              name="dob"
+              aria-describedby="dob-hint dob-error"
+              autocomplete="bday"
+              data-min-age="18"
+              data-max-age="65"
+              required
+            />
+
+            <p class="hint" id="dob-hint">Donors must be 18 to 65.</p>
+            <p class="field-error" id="dob-error"></p>
+          </div>
+
+          <div class="field half">
+            <label for="last_donation">Last blood donation <span class="optional">(optional)</span></label>
+
+            <input
+              type="date"
+              value=""
+              id="last_donation"
+              name="last_donation"
+              aria-describedby="last_donation-hint last_donation-error"
+              data-past="true"
+            />
+
+            <p class="hint" id="last_donation-hint">Leave empty if you never donated.</p>
+            <p class="field-error" id="last_donation-error"></p>
+          </div>
+
+          <h2>Log in details</h2>
+
+          <div class="field half">
+            <label for="phone">Mobile number</label>
+
+            <input
+              type="tel"
+              value=""
+              id="phone"
+              name="phone"
+              aria-describedby="phone-hint phone-error"
+              autocomplete="tel"
+              data-mask="mobile"
+              required
+            />
+
+            <p class="hint" id="phone-hint">Private until you offer or ask for help.</p>
+            <p class="field-error" id="phone-error"></p>
+          </div>
+
+          <div class="field half">
+            <label for="password">Password</label>
+
+            <div class="password-wrap">
+              <input
+                type="password"
+                id="password"
+                name="password"
+                aria-describedby="password-hint password-error"
+                autocomplete="new-password"
+                minlength="8"
+                required
+              />
+              <button class="show-password" type="button" aria-pressed="false" aria-label="Show password">Show</button>
+            </div>
+
+            <p class="hint" id="password-hint">At least 8 characters.</p>
+            <p class="field-error" id="password-error"></p>
+          </div>
+
+          <p class="form-error" role="alert"></p>
+          <button class="button" type="submit">Create account</button>
+        </form>
+        <p class="form-foot">Already have an account? <a href="/login">Log in</a></p>
+      </div>
+    </main>
+
+    <footer id="site-footer" class="site-footer"></footer>
+    <noscript><p class="container">BloodLink needs JavaScript. Please turn it on in your browser and reload the page.</p></noscript>
+  </body>
+</html>

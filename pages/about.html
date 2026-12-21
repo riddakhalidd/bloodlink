@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>About | BloodLink</title>
+    <meta name="description" content="BloodLink connects blood donors with patients and hospitals who need them." />
+    <meta name="theme-color" content="#8b0707" />
+    <link rel="icon" href="/images/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/overlock-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/css/style.css" />
+    <script type="module" src="/js/pages/simple.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <!-- js/layout.js fills the menu, the Home bar and the footer on every page -->
+    <header id="site-header" class="site-header"></header>
+    <nav id="page-bar" class="page-bar" aria-label="Back and home"></nav>
+
+    <main id="main" tabindex="-1">
+      <section class="about-hero">
+        <div class="container about-grid">
+          <div>
+            <h1>About BloodLink</h1>
+            <p>
+              BloodLink is a blood donation management system dedicated to bridging the gap between blood donors and those in need. Our mission is to
+              create a seamless, efficient, and life-saving platform that connects donors, hospitals, and patients through technology.
+            </p>
+            <p>
+              The idea for BloodLink emerged as my semester project, driven by a desire to create something meaningful that can make a real difference
+              in people's lives. Understanding the critical role that blood donations play in healthcare, I was inspired to develop a platform that
+              simplifies the connection between donors and recipients.
+            </p>
+          </div>
+          <img src="/images/mascot.webp" width="270" height="285" alt="A smiling blood drop waving hello" />
+        </div>
+      </section>
+      <section class="container section prose">
+        <h2>What we promise</h2>
+        <dl class="promises">
+          <div>
+            <dt>Your number stays private</dt>
+            <dd>Donors and requesters see each other's phone number only after a donor offers to help. Your CNIC is never shown to anyone else.</dd>
+          </div>
+          <div>
+            <dt>Donors get time to recover</dt>
+            <dd>After a donation we stop sending requests for 12 weeks for men and 16 weeks for everyone else.</dd>
+          </div>
+          <div>
+            <dt>Hospitals are checked</dt>
+            <dd>A hospital only gets the verified badge after an admin has confirmed it.</dd>
+          </div>
+          <div>
+            <dt>Blood is never sold here</dt>
+            <dd>BloodLink is for voluntary donation. If anyone asks you for money, do not pay.</dd>
+          </div>
+        </dl>
+        <h2>Common questions</h2>
+        <div class="faq">
+          <details>
+            <summary>Can I request blood if I am registered as a donor?</summary>
+            <p>Yes. One account does both. Use "Request blood" from your dashboard at any time.</p>
+          </details>
+          <details>
+            <summary>Why does one donor give only one unit?</summary>
+            <p>That is how much a person normally gives in one visit. A request for four units is filled by four donors.</p>
+          </details>
+          <details>
+            <summary>What if I do not know the patient's blood group?</summary>
+            <p>Ask the hospital first. They test the patient's group before any transfusion.</p>
+          </details>
+          <details>
+            <summary>Does a match here mean the blood is safe to use?</summary>
+            <p>No. BloodLink only compares blood groups. The hospital always tests the blood and does the final matching.</p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer id="site-footer" class="site-footer"></footer>
+    <noscript><p class="container">BloodLink needs JavaScript. Please turn it on in your browser and reload the page.</p></noscript>
+  </body>
+</html>

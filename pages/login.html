@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Log in | BloodLink</title>
+    <meta name="description" content="BloodLink connects blood donors with patients and hospitals who need them." />
+    <meta name="theme-color" content="#8b0707" />
+    <link rel="icon" href="/images/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/overlock-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/css/style.css" />
+    <script type="module" src="/js/pages/login.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <!-- js/layout.js fills the menu, the Home bar and the footer on every page -->
+    <header id="site-header" class="site-header"></header>
+    <nav id="page-bar" class="page-bar" aria-label="Back and home"></nav>
+
+    <main id="main" tabindex="-1">
+      <div class="container page slim">
+        <h1>Log in</h1>
+        <p class="lead">
+          One login for donors, people who need blood, and hospitals. You only need it to request blood or offer to donate. Everything else is open to
+          everyone.
+        </p>
+        <p class="notice" id="login-reason" hidden></p>
+        <form class="panel" data-api="/api/login" novalidate>
+          <input type="hidden" name="next" value="" />
+
+          <div class="field">
+            <label for="phone">Phone number</label>
+
+            <input
+              type="text"
+              value=""
+              id="phone"
+              name="phone"
+              aria-describedby="phone-error"
+              autocomplete="username"
+              inputmode="tel"
+              data-mask="phone"
+              required
+            />
+
+            <p class="field-error" id="phone-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+
+            <div class="password-wrap">
+              <input type="password" id="password" name="password" aria-describedby="password-error" autocomplete="current-password" required />
+              <button class="show-password" type="button" aria-pressed="false" aria-label="Show password">Show</button>
+            </div>
+
+            <p class="field-error" id="password-error"></p>
+          </div>
+
+          <p class="form-error" role="alert"></p>
+          <button class="button" type="submit">Log in</button>
+          <p class="form-foot"><a href="/forgot-password">Forgot your password?</a></p>
+        </form>
+        <p class="form-foot">New here? <a href="/register">Create an account</a></p>
+      </div>
+    </main>
+
+    <footer id="site-footer" class="site-footer"></footer>
+    <noscript><p class="container">BloodLink needs JavaScript. Please turn it on in your browser and reload the page.</p></noscript>
+  </body>
+</html>

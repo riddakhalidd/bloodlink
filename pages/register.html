@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Create an account | BloodLink</title>
+    <meta name="description" content="BloodLink connects blood donors with patients and hospitals who need them." />
+    <meta name="theme-color" content="#8b0707" />
+    <link rel="icon" href="/images/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/overlock-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/css/style.css" />
+    <script type="module" src="/js/pages/simple.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <!-- js/layout.js fills the menu, the Home bar and the footer on every page -->
+    <header id="site-header" class="site-header"></header>
+    <nav id="page-bar" class="page-bar" aria-label="Back and home"></nav>
+
+    <main id="main" tabindex="-1">
+      <div class="container page">
+        <h1>How will you use BloodLink?</h1>
+        <p class="lead">You can request blood with any account. A requester can become a donor later.</p>
+        <ul class="doors">
+          <li>
+            <a href="/register/donor"
+              ><img src="/images/donor-registration.webp" width="320" height="320" alt="" /><span
+                ><strong>I want to give blood</strong><br />Get told when someone near you needs your group.</span
+              ></a
+            >
+          </li>
+          <li>
+            <a href="/register/requester"
+              ><img src="/images/requester-registration.webp" width="320" height="320" alt="" /><span
+                ><strong>I need blood for someone</strong><br />Post a request and invite matching donors.</span
+              ></a
+            >
+          </li>
+          <li>
+            <a href="/register/hospital"
+              ><img src="/images/hospital-registration.webp" width="320" height="320" alt="" /><span
+                ><strong>I work at a hospital</strong><br />Manage requests for all your patients in one place.</span
+              ></a
+            >
+          </li>
+        </ul>
+        <p class="form-foot">Already have an account? <a href="/login">Log in</a></p>
+      </div>
+    </main>
+
+    <footer id="site-footer" class="site-footer"></footer>
+    <noscript><p class="container">BloodLink needs JavaScript. Please turn it on in your browser and reload the page.</p></noscript>
+  </body>
+</html>
