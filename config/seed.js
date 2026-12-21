@@ -38,7 +38,8 @@ module.exports = async function seed(db) {
     const id = await addUser('person', name, `030${String(i + 1).padStart(8, '0')}`, city, { cnic: cnic(i + 1) });
     donors[name] = id;
     await db.query('INSERT INTO donor_profiles SET ?', {
-      user_id: id, blood_group: group, gender, dob, last_donation: since === null ? null : day(-since)
+      user_id: id, blood_group: group, gender, dob, last_donation: since === null ? null : day(-since),
+      share_phone: name !== 'Noor Fatima' // one donor who prefers to call families herself
     });
   }
 
@@ -48,17 +49,15 @@ module.exports = async function seed(db) {
   const nida = await addUser('person', 'Nida Zubair', '03000000104', 'Karachi', { cnic: cnic(104) });
   const omar = await addUser('person', 'Omar Akram', '03000000105', 'Islamabad', { cnic: cnic(105) });
 
-  const addRequest = async (owner, patient, age, gender, group, units, hospital, city, neededIn, createdAgo, status = 'open', note = null) => {
+  const addRequest = async (owner, patient, age, gender, group, units, hospital, city, neededIn, createdAgo, received = 0, note = null) => {
     const [r] = await db.query('INSERT INTO requests SET ?', {
       user_id: owner, patient_name: patient, patient_age: age, patient_gender: gender, blood_group: group, units,
-      hospital_name: hospital, city, contact_phone: '03000000200', needed_by: day(neededIn), status, note,
+      hospital_name: hospital, city, contact_phone: '03000000200', needed_by: day(neededIn), received, status: received === units ? 'fulfilled' : 'open', note,
       created_at: `${day(-createdAgo)} 09:30:00`
     });
     return r.insertId;
   };
-  const addMatch = (request, donor, status, ago = null) => db.query('INSERT INTO matches SET ?', {
-    request_id: request, donor_id: donors[donor], status, donated_on: ago === null ? null : day(-ago)
-  });
+  const addDonation = (donor, city, ago) => db.query('INSERT INTO donations SET ?', { donor_id: donors[donor], donated_on: day(-ago), city });
 
   // Finished requests
   const past = [
@@ -73,25 +72,23 @@ module.exports = async function seed(db) {
     [kashif, 'Rehan Akbar', 38, 'male', 'O+', 1, 'City Care Hospital', 'Lahore', 290, [['Sara Malik', 290]]]
   ];
   for (const [owner, patient, age, gender, group, units, hospital, city, ago, gifts] of past) {
-    const id = await addRequest(owner, patient, age, gender, group, units, hospital, city, 2 - ago, ago + 2, 'fulfilled');
-    for (const [donor, days] of gifts) await addMatch(id, donor, 'donated', days);
+    await addRequest(owner, patient, age, gender, group, units, hospital, city, 2 - ago, ago + 2, units);
+    for (const [donor, days] of gifts) await addDonation(donor, city, days);
   }
 
   // Open requests
-  await addRequest(kashif, 'Fahad Nawaz', 41, 'male', 'O-', 2, 'City Care Hospital', 'Lahore', 1, 0, 'open', 'Surgery is planned for tomorrow afternoon. Please come to the blood bank on the ground floor.');
-  const kamran = await addRequest(kashif, 'Kamran Shah', 60, 'male', 'O+', 4, 'City Care Hospital', 'Lahore', 3, 2);
+  await addRequest(kashif, 'Fahad Nawaz', 41, 'male', 'O-', 2, 'City Care Hospital', 'Lahore', 1, 0, 0, 'Surgery is planned for tomorrow afternoon. Please come to the blood bank on the ground floor.');
+  const kamran = await addRequest(kashif, 'Kamran Shah', 60, 'male', 'O+', 4, 'City Care Hospital', 'Lahore', 3, 2, 2);
   await addRequest(hira, 'Rabia Anwar', 8, 'female', 'A-', 1, 'Hope Medical Centre', 'Karachi', 2, 0);
-  await addRequest(ali, 'Baby Hassan', 0, 'male', 'B+', 1, 'City Care Hospital', 'Lahore', 5, 0, 'open', 'For my nephew. Thank you for any help.');
+  await addRequest(ali, 'Baby Hassan', 0, 'male', 'B+', 1, 'City Care Hospital', 'Lahore', 5, 0, 0, 'For my nephew. Thank you for any help.');
   await addRequest(omar, 'Mehwish Akram', 31, 'female', 'AB-', 2, 'Green Valley Clinic', 'Islamabad', 6, 1);
-  const salman = await addRequest(nida, 'Salman Butt', 55, 'male', 'A+', 3, 'Hope Medical Centre', 'Karachi', 9, 2);
-  await addMatch(kamran, 'Saad Rehman', 'donated', 1);
-  await addMatch(kamran, 'Amna Waqar', 'donated', 1);
-  await addMatch(salman, 'Junaid Alvi', 'donated', 1);
-  await addMatch(kamran, 'Maryam Iqbal', 'offered');
-  await addMatch(kamran, 'Hamza Tariq', 'invited');
+  await addRequest(nida, 'Salman Butt', 55, 'male', 'A+', 3, 'Hope Medical Centre', 'Karachi', 9, 2, 1);
+  await addDonation('Saad Rehman', 'Lahore', 1);
+  await addDonation('Amna Waqar', 'Lahore', 1);
+  await addDonation('Junaid Alvi', 'Karachi', 1);
 
   await db.query('INSERT INTO notifications (user_id, message, link) VALUES ?', [[
-    [donors['Hamza Tariq'], 'Kashif S. invited you to donate for an O+ request in Lahore.', `/requests/${kamran}`],
-    [kashif, 'Maryam Iqbal offered to donate for Kamran Shah.', `/requests/${kamran}`]
+    [donors['Sara Malik'], 'O+ blood is needed at City Care Hospital, Lahore. You can help.', `/requests/${kamran}`],
+    [donors['Hamza Tariq'], 'O+ blood is needed at City Care Hospital, Lahore. You can help.', `/requests/${kamran}`]
   ]]);
 };

@@ -17,7 +17,7 @@ start(async (user) => {
   fillForm(form, request);
   document.title = 'Edit request | BloodLink';
   document.getElementById('form-title').textContent = 'Edit request';
-  document.getElementById('form-intro').textContent = 'Donors who already offered will be told about your changes.';
+  document.getElementById('form-intro').textContent = 'If you change the blood group or city, matching donors there are told.';
   document.getElementById('save').textContent = 'Save changes';
   document.getElementById('cancel').href = `/requests/${id}`;
 });

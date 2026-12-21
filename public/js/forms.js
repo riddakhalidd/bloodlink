@@ -49,7 +49,7 @@ export function readForm(form) {
     if (message) first ??= input;
   }
   if (first) { first.focus(); return null; }
-  return Object.fromEntries(inputs.filter((el) => el.type !== 'radio' || el.checked).map((el) => [el.name, el.value]));
+  return Object.fromEntries(inputs.filter((el) => el.type !== 'radio' || el.checked).map((el) => [el.name, el.type === 'checkbox' ? el.checked : el.value]));
 }
 
 // Puts saved values into a form.
@@ -57,6 +57,7 @@ export function fillForm(form, values) {
   for (const input of form.elements) {
     if (!input.name || !(input.name in values)) continue;
     if (input.type === 'radio') input.checked = input.value === values[input.name];
+    else if (input.type === 'checkbox') input.checked = Boolean(values[input.name]);
     else input.value = values[input.name] ?? '';
   }
 }

@@ -8,6 +8,6 @@ if (next) {
   const reason = document.getElementById('login-reason');
   reason.hidden = false;
   reason.textContent = next.startsWith('/requests/new') ? 'Please log in to request blood.'
-    : /^\/requests\/\d+$/.test(next) ? 'Please log in to offer your help.' : 'Please log in to open that page.';
+    : /^\/requests\/\d+$/.test(next) ? 'Please log in to see the contact number.' : 'Please log in to open that page.';
 }
 start();

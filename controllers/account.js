@@ -6,10 +6,11 @@ const { clean, digits, cityName, rules, check } = require('../lib/validate');
 const { loginLimit } = require('../middleware/security');
 const { endSessions } = require('../lib/sessionStore');
 const { closeRequest } = require('./requests');
+const { readiness } = require('../lib/blood');
 
 const personRules = { name: rules.text('Full name', 100), phone: rules.mobile, cnic: rules.cnic, city: rules.text('City', 50), password: rules.password };
 const donorRules = { blood_group: rules.donorGroup, dob: rules.donorDob, gender: rules.gender, last_donation: rules.optionalPastDate };
-const donorValues = (b) => ({ blood_group: b.blood_group, dob: b.dob, gender: b.gender, last_donation: clean(b.last_donation) || null });
+const donorValues = (b) => ({ blood_group: b.blood_group, dob: b.dob, gender: b.gender, last_donation: clean(b.last_donation) || null, share_phone: b.share_phone === true });
 
 function startSession(req, userId) {
   return new Promise((resolve, reject) => {
@@ -100,11 +101,7 @@ exports.saveDonor = async (req, res) => {
   check(req.body, donorRules);
   const values = donorValues(req.body);
   if (req.user.isDonor) {
-    const [[busy]] = await pool.query("SELECT 1 FROM matches WHERE donor_id = ? AND status = 'offered'", [req.user.id]);
-    if (busy && values.blood_group !== req.user.blood_group) {
-      throw new AppError(409, 'Finish or withdraw your current offer before changing your blood group.');
-    }
-    const [[last]] = await pool.query("SELECT MAX(donated_on) AS day FROM matches WHERE donor_id = ? AND status = 'donated'", [req.user.id]);
+    const [[last]] = await pool.query('SELECT MAX(donated_on) AS day FROM donations WHERE donor_id = ?', [req.user.id]);
     if (last.day && (!values.last_donation || values.last_donation < last.day)) {
       throw new AppError(400, 'Please check the highlighted fields.', { last_donation: `BloodLink recorded a donation on ${last.day}. This date cannot be earlier.` });
     }
@@ -113,6 +110,35 @@ exports.saveDonor = async (req, res) => {
   res.json(req.user.isDonor
     ? { message: 'Your donor details are saved.' }
     : { message: 'Thank you! You are now a BloodLink donor.', redirect: '/dashboard' });
+};
+
+// "I donated today" starts the rest time, so families stop calling. Undo works on the same day.
+exports.donated = async (req, res) => {
+  if (!req.user.isDonor) throw new AppError(403, 'Add your donor details first, from your profile.');
+  await transaction(async (db) => {
+    const [[donor]] = await db.query('SELECT * FROM donor_profiles WHERE user_id = ? FOR UPDATE', [req.user.id]);
+    const state = readiness(donor);
+    if (!state.ready && state.reason !== 'paused') throw new AppError(409, `${state.title}.`);
+    await db.query('INSERT INTO donations SET donor_id = ?, donated_on = CURDATE(), city = ?, previous_donation = ?', [req.user.id, req.user.city, donor.last_donation]);
+    await db.query('UPDATE donor_profiles SET last_donation = CURDATE() WHERE user_id = ?', [req.user.id]);
+  });
+  res.status(201).json({ message: 'Thank you for helping save a life! Your rest time starts today.' });
+};
+exports.undoDonated = async (req, res) => {
+  await transaction(async (db) => {
+    const [[row]] = await db.query('SELECT id, previous_donation FROM donations WHERE donor_id = ? AND donated_on = CURDATE() FOR UPDATE', [req.user.id]);
+    if (!row) throw new AppError(409, 'There is no donation from today to undo.');
+    await db.query('DELETE FROM donations WHERE id = ?', [row.id]);
+    await db.query('UPDATE donor_profiles SET last_donation = ? WHERE user_id = ?', [row.previous_donation, req.user.id]);
+  });
+  res.json({ message: 'Undone. You are back on the donor list.' });
+};
+
+exports.setSharing = async (req, res) => {
+  if (!req.user.isDonor) throw new AppError(403, 'Only donors can do this.');
+  const share = req.body?.share === true;
+  await pool.query('UPDATE donor_profiles SET share_phone = ? WHERE user_id = ?', [share, req.user.id]);
+  res.json({ message: share ? 'Families with a matching request can now call you.' : 'Your number is hidden again.' });
 };
 
 exports.setAvailability = async (req, res) => {
@@ -148,7 +174,6 @@ exports.deleteAccount = async (req, res) => {
   await transaction(async (db) => {
     const [open] = await db.query("SELECT id FROM requests WHERE user_id = ? AND status = 'open'", [id]);
     for (const request of open) await closeRequest(db, request.id, 'cancelled');
-    await db.query("UPDATE matches SET status = 'withdrawn' WHERE donor_id = ? AND status IN ('invited', 'offered')", [id]);
     await db.query('DELETE FROM donor_profiles WHERE user_id = ?', [id]);
     await db.query('DELETE FROM notifications WHERE user_id = ?', [id]);
     await db.query("UPDATE requests SET patient_name = 'Removed', contact_phone = '', note = NULL WHERE user_id = ?", [id]);

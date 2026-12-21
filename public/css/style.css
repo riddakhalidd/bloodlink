@@ -254,6 +254,13 @@ a { color: var(--red-dark); text-underline-offset: 3px; }
 #results[aria-busy=true] { opacity: .5; }
 .pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px; margin-top: 24px; }
 .tip { margin-top: 20px; }
+.to-call h2 { margin-bottom: 14px; }
+@media (max-width: 899px) { .detail .to-call { order: -1; } }
+.tip + .tip { margin-top: 8px; }
+.number { font-weight: 700; white-space: nowrap; }
+p.number { font-size: 1.4rem; }
+.share-note { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-top: 20px; }
+.share-note p { flex: 1 1 320px; }
 
 .people li, .leaders li { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 14px 0; border-top: 1px solid var(--line); }
 .people li:last-child, .leaders li:last-child { border-bottom: 1px solid var(--line); }
@@ -346,6 +353,9 @@ input:not([type=radio], [type=checkbox]):focus, select:focus, textarea:focus { b
 .filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px; margin-top: 16px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
 .filters .field { flex: 1 1 150px; }
 .filters .grow { flex: 2 1 240px; }
+.consent label { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; cursor: pointer; }
+.consent input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--red); }
+.consent .hint { margin-top: 0; }
 .check { display: inline-flex; align-items: center; gap: 9px; min-height: 50px; }
 .filters .button { min-height: 50px; }
 @media (max-width: 620px) { .filters .field { flex-basis: 40%; } .filters .grow { flex-basis: 100%; } .filters .button { flex: 1; } }
@@ -358,6 +368,7 @@ input:not([type=radio], [type=checkbox]):focus, select:focus, textarea:focus { b
 .status-band.is-ready { background: var(--red-dark); color: var(--white); }
 .is-ready .bag-neck, .is-ready .bag-shell, .is-ready .bag-label { stroke: var(--wine); }
 .is-ready .bag-tube { stroke: #ff9a9a; }
+.is-ready .button:not(.button-quiet) { border-color: var(--white); background: var(--white); color: var(--red-dark); }
 .is-ready .button-quiet { border-color: var(--white); color: var(--white); }
 .is-ready .button-quiet:hover { background: var(--white); color: var(--red-dark); }
 .is-ready :focus-visible { outline-color: #ffd76a; }

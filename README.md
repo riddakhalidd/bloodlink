@@ -25,26 +25,30 @@ Every demo password is `demo1234`.
 | Who | Phone number |
 | --- | --- |
 | Donor, ready to give (Sara, O-) | 03000000001 |
-| Donor with an invitation (Hamza, O+) | 03000000002 |
+| Another donor who is ready (Hamza, O+) | 03000000002 |
 | Donor who is resting (Zainab, AB+) | 03000000005 |
-| Donor with an open offer (Maryam, O+) | 03000000007 |
+| New donor (Maryam, O+) | 03000000007 |
 | Requester (Ali) | 03000000101 |
-| Requester with donors on the way (Kashif) | 03000000103 |
+| Requester with a half-filled request (Kashif) | 03000000103 |
 | Admin (only on your own computer) | 03000000000 |
 
 All names, CNICs and phone numbers in the demo data are made up.
 
 ## A good demo, in 2 minutes
 
-1. Log in as **Kashif** and post a request for O+ blood in Lahore.
-2. In a private window, log in as **Sara**. She has a new alert. Open it and offer to donate.
-3. Back in the first window, open the request. Sara's number is now visible. Confirm her donation.
-4. The bag fills up. Sara now rests for 112 days and disappears from the donor list.
+1. Log in as **Kashif** and post a request for 1 unit of O+ blood in Lahore.
+2. The page shows matching donors with Call and WhatsApp buttons.
+3. In a private window, log in as **Sara**. She has an alert, and can see Kashif's contact number too.
+4. As Sara, press **I donated today** on the dashboard. She rests for 112 days and leaves the donor list.
+5. As Kashif, press **Blood received**. The bag fills up and the request is complete.
+
+The demo phone numbers are made up. Do not call or message them.
 
 ## How a request works
 
-`open` -> donors are `invited` or `offered` -> each confirmed donation is `donated` -> the request is `fulfilled`.
-One donor gives one unit. A request can also be `cancelled`, or `expired` when its date passes.
+`open` -> the family counts each unit with "Blood received" -> `fulfilled` when every unit has arrived.
+A request can also be `cancelled`, or `expired` when its date passes.
+Donors record their own donations with "I donated today", which starts their rest time.
 
 ## How a page works
 
@@ -76,7 +80,9 @@ One donor gives one unit. A request can also be `cancelled`, or `expired` when i
 
 - Passwords are stored as bcrypt hashes.
 - Every action is checked on the server: who is asking, and whether they may do it.
-- Phone numbers are shown only after a donor offers. CNICs are never shown to other users.
+- A donor's number is shown only if they agreed, and only to someone with an open request that matches their blood.
+- A family's contact number is shown only to logged-in donors whose blood matches. CNICs are never shown to other users.
+- One person can have at most 3 open requests, so numbers cannot be collected with many fake ones.
 - `lib/present.js` decides which details the server sends, so the browser never receives a private number it should not show.
 - All input is validated on the server and escaped on the page. Queries use parameters.
 - Protection against cross-site requests, session fixation and password guessing.

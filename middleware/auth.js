@@ -7,7 +7,7 @@ async function loadUser(req, res, next) {
   if (req.session.userId) {
     const [[user]] = await pool.query(
       `SELECT u.id, u.role, u.name, u.phone, u.cnic, u.city, u.must_change_password,
-              d.blood_group, d.dob, d.gender, d.available, d.last_donation,
+              d.blood_group, d.dob, d.gender, d.available, d.last_donation, d.share_phone,
               (SELECT COUNT(*) FROM notifications n WHERE n.user_id = u.id AND NOT n.is_read) AS unread
        FROM users u LEFT JOIN donor_profiles d ON d.user_id = u.id
        WHERE u.id = ? AND u.active`, [req.session.userId]);

@@ -29,6 +29,9 @@ router.put('/profile', account.updateProfile);
 router.delete('/profile', account.deleteAccount);
 router.put('/profile/donor', allow('person'), account.saveDonor);
 router.put('/profile/availability', allow('person'), account.setAvailability);
+router.put('/profile/sharing', allow('person'), account.setSharing);
+router.post('/profile/donated', allow('person'), account.donated);
+router.delete('/profile/donated', allow('person'), account.undoDonated);
 router.put('/profile/password', account.changePassword);
 
 router.get('/notifications', notifications.list);
@@ -40,14 +43,7 @@ const canRequest = allow('person');
 router.post('/requests', canRequest, requests.create);
 router.put('/requests/:id', canRequest, requests.update);
 router.post('/requests/:id/cancel', canRequest, requests.cancel);
-router.post('/requests/:id/invite', canRequest, requests.invite);
-router.post('/requests/:id/offer', allow('person'), requests.offer);
-
-// Offers and invitations
-router.post('/matches/:id/withdraw', requests.withdraw);
-router.post('/matches/:id/decline', requests.decline);
-router.post('/matches/:id/release', requests.release);
-router.post('/matches/:id/confirm', requests.confirm);
+router.post('/requests/:id/received', canRequest, requests.received);
 
 // Admin
 router.use('/admin', allow('admin'));

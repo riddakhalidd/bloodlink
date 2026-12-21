@@ -1,6 +1,6 @@
 // Pieces of the page that are used in more than one place.
 import { html } from './html.js';
-import { date, daysFromToday, neededText, plural } from './format.js';
+import { date, daysFromToday, neededText, phone, plural } from './format.js';
 
 export const icon = (name) =>
   html`<svg class="icon" aria-hidden="true" focusable="false"><use href="/images/icons.svg#${name}"></use></svg>`;
@@ -29,10 +29,10 @@ export function bag({ group, level, label }) {
   </svg>`;
 }
 export const requestBag = (r) =>
-  bag({ group: r.blood_group, level: r.donated / r.units, label: `${r.blood_group} blood, ${r.donated} of ${plural(r.units, 'unit')} received` });
+  bag({ group: r.blood_group, level: r.received / r.units, label: `${r.blood_group} blood, ${r.received} of ${plural(r.units, 'unit')} received` });
 
 function requestRow(r) {
-  const left = r.units - r.donated;
+  const left = r.units - r.received;
   const urgent = r.state === 'open' && daysFromToday(r.needed_by) <= 1;
   return html`<li class="request-row ${urgent && 'is-urgent'}">
     ${requestBag(r)}
@@ -44,21 +44,32 @@ function requestRow(r) {
       </ul>
     </div>
     <p class="request-units">
-      ${left > 0 ? html`<strong>${left}</strong> ${left === 1 ? 'unit' : 'units'} still needed` : html`<strong>Complete</strong>`}${r.offered > 0 && left > 0 && html`<br><span>${plural(r.offered, 'donor')} offered</span>`}
+      ${left > 0 ? html`<strong>${left}</strong> ${left === 1 ? 'unit' : 'units'} still needed` : html`<strong>Complete</strong>`}
     </p>
   </li>`;
 }
 export const requestList = (requests) => html`<ul class="request-list">${requests.map(requestRow)}</ul>`;
 
+// Call and WhatsApp buttons. WhatsApp opens with the message already written, and only works for mobile numbers.
+export const contact = (number, message) => html`<a class="button button-small" href="tel:${number}">${icon('phone')}Call</a>
+  ${/^03\d{9}$/.test(number) && html`<a class="button button-small button-quiet" href="https://wa.me/92${number.slice(1)}?text=${encodeURIComponent(message)}" target="_blank" rel="noopener">WhatsApp</a>`}`;
+
+// Donors a family can call for one request.
+const askDonor = (r) => `Assalam o Alaikum. I found you on BloodLink. ${r.blood_group} blood is needed at ${r.hospital_name}, ${r.city}. ${neededText(r.needed_by)}. Can you help? ${location.origin}/requests/${r.id}`;
+export const callList = (donors, request) => html`<ul class="people">${donors.map((d) => html`<li>
+  <span class="group-chip">${d.blood_group}</span>
+  <div><strong>${d.name}</strong><br><span class="muted">${d.city}, </span><span class="number">${phone(d.phone)}</span></div>
+  <div class="people-actions">${contact(d.phone, askDonor(request))}</div></li>`)}</ul>`;
+export const quietNote = (quiet) => quiet > 0 && html`<p class="tip muted">${quiet === 1 ? '1 more matching donor prefers' : `${quiet} more matching donors prefer`} to call you. They can see your contact number.</p>`;
+
 // The requests someone made themselves.
 export const myRequests = (requests) => html`<table class="table">
   <caption class="visually-hidden">Your requests, open ones first</caption>
-  <thead><tr><th scope="col">Patient</th><th scope="col">Group</th><th scope="col">Received</th><th scope="col">Offers</th><th scope="col">Needed by</th><th scope="col">Status</th></tr></thead>
+  <thead><tr><th scope="col">Patient</th><th scope="col">Group</th><th scope="col">Received</th><th scope="col">Needed by</th><th scope="col">Status</th></tr></thead>
   <tbody>${requests.map((r) => html`<tr>
     <td data-label="Patient"><a href="/requests/${r.id}">${r.patient_name}</a></td>
     <td data-label="Group">${r.blood_group}</td>
-    <td data-label="Received">${r.donated} of ${r.units}</td>
-    <td data-label="Offers">${r.offered ? plural(r.offered, 'donor') : 'None'}</td>
+    <td data-label="Received">${r.received} of ${r.units}</td>
     <td data-label="Needed by">${date(r.needed_by)}</td>
     <td data-label="Status">${stateBadge(r.state)}</td>
   </tr>`)}</tbody>

@@ -151,6 +151,11 @@
               <p class="field-error" id="last_donation-error"></p>
             </div>
 
+            <div class="field consent">
+              <label><input type="checkbox" name="share_phone" /><span>Let families call me</span></label>
+              <p class="hint">Only people with an open request that matches your blood see your number. You can turn this off any time.</p>
+            </div>
+
             <p class="form-error" role="alert"></p>
             <button class="button" type="submit" id="donor-save">Become a donor</button>
           </form>
@@ -200,7 +205,7 @@
         <section class="panel" id="delete" aria-labelledby="delete-title" hidden>
           <details>
             <summary><h2 id="delete-title">Delete account</h2></summary>
-            <p>This removes your name, phone number and CNIC, cancels your open requests and withdraws your offers. It cannot be undone.</p>
+            <p>This removes your name, phone number and CNIC, and cancels your open requests. It cannot be undone.</p>
             <form
               data-api="/api/profile"
               data-method="DELETE"

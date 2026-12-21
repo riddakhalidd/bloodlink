@@ -20,7 +20,6 @@ exports.setActive = async (req, res) => {
     if (active) return;
     const [open] = await db.query("SELECT id FROM requests WHERE user_id = ? AND status = 'open'", [user.id]);
     for (const request of open) await closeRequest(db, request.id, 'cancelled');
-    await db.query("UPDATE matches SET status = 'withdrawn' WHERE donor_id = ? AND status IN ('invited', 'offered')", [user.id]);
   });
   if (!active) await endSessions(user.id);
   res.json({ message: active ? `${user.name} can log in again.` : `${user.name} is blocked.` });

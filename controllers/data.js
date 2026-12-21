@@ -3,10 +3,11 @@ const { pool } = require('../config/db');
 const AppError = require('../lib/errors');
 const blood = require('../lib/blood');
 const { shortName } = require('../lib/format');
-const { publicRequest, privateDetails, matchedDonor, ownProfile } = require('../lib/present');
+const { publicRequest, privateDetails, ownProfile } = require('../lib/present');
 const { clean, cityName } = require('../lib/validate');
 
 const PAGE_SIZE = 10;
+const DONATIONS = '(SELECT COUNT(*) FROM donations n WHERE n.donor_id = u.id) AS donations';
 const group = (value) => (blood.GROUPS.includes(value) ? value : '');
 // "Lah" already finds Lahore while someone is typing.
 const startsWith = (text) => `${text.replace(/[%_\\]/g, '\\$&')}%`;
@@ -22,7 +23,7 @@ exports.me = (req, res) => res.json({ user: ownProfile(req.user) });
 exports.home = async (req, res) => {
   const [[totals]] = await pool.query(`
     SELECT (SELECT COUNT(*) FROM donor_profiles d JOIN users u ON u.id = d.user_id WHERE u.active) AS donors,
-           (SELECT COUNT(*) FROM matches WHERE status = 'donated') AS donations,
+           (SELECT COUNT(*) FROM donations) AS donations,
            (SELECT COUNT(DISTINCT city) FROM users WHERE active) AS cities`);
   res.json({ totals });
 };
@@ -49,78 +50,87 @@ exports.findRequest = async (id) => {
   return request;
 };
 
+// Matching donors for one request, with the numbers of those who agreed to share them.
+// "quiet" counts the others. They get an alert and can call the family themselves.
+async function donorsToCall(request, { group: wanted = '', city = '', limit, offset = 0 }) {
+  const where = [`u.active AND ${blood.READY_SQL} AND d.blood_group IN (?) AND u.id <> ?`];
+  const params = [blood.donorsFor(request.blood_group), request.user_id];
+  if (wanted) { where.push('d.blood_group = ?'); params.push(wanted); }
+  if (city) { where.push('u.city LIKE ?'); params.push(startsWith(city)); }
+  const sql = `FROM users u JOIN donor_profiles d ON d.user_id = u.id WHERE ${where.join(' AND ')}`;
+  const [[count]] = await pool.query(`SELECT COALESCE(SUM(d.share_phone), 0) AS total, COALESCE(SUM(NOT d.share_phone), 0) AS quiet ${sql}`, params);
+  const from = typeof offset === 'function' ? offset(Number(count.total)) : offset;
+  const [rows] = await pool.query(
+    `SELECT u.id, u.name, u.city, u.phone, d.blood_group, ${DONATIONS} ${sql} AND d.share_phone
+     ORDER BY d.blood_group = ? DESC, donations DESC, u.name LIMIT ? OFFSET ?`, [...params, request.blood_group, limit, from]);
+  return { donors: rows.map((d) => ({ ...d, name: shortName(d.name) })), total: Number(count.total), quiet: Number(count.quiet) };
+}
+
 // One request, with as much detail as this person may see.
 exports.request = async (req, res) => {
   const { user } = req;
   const request = await exports.findRequest(req.params.id);
   const isOwner = user?.id === request.user_id;
   const isAdmin = user?.role === 'admin';
-  const [[match]] = user
-    ? await pool.query('SELECT id, status, donated_on FROM matches WHERE request_id = ? AND donor_id = ?', [request.id, user.id]) : [[]];
-  const [people] = isOwner || isAdmin ? await pool.query(
-    `SELECT m.id, m.status, m.donated_on, u.name, u.phone, d.blood_group FROM matches m JOIN users u ON u.id = m.donor_id
-     LEFT JOIN donor_profiles d ON d.user_id = u.id
-     WHERE m.request_id = ? ORDER BY FIELD(m.status, 'offered', 'invited', 'donated', 'declined', 'withdrawn', 'released'), m.id`, [request.id]) : [[]];
-  let activeElsewhere = false;
-  if (user?.isDonor && request.state === 'open') {
-    const [[other]] = await pool.query("SELECT 1 AS yes FROM matches WHERE donor_id = ? AND status = 'offered' AND request_id <> ?", [user.id, request.id]);
-    activeElsewhere = Boolean(other);
-  }
-  const canSeeDetails = isOwner || isAdmin || ['offered', 'donated'].includes(match?.status);
+  const open = request.state === 'open';
+  const compatible = Boolean(user?.isDonor) && blood.canGive(user.blood_group, request.blood_group);
+  const readiness = user?.isDonor ? blood.readiness(user) : null;
+  const canCall = !isOwner && open && compatible && (readiness.ready || readiness.reason === 'paused');
   res.json({
     request: {
       ...publicRequest(request), note: request.note,
-      owner_name: canSeeDetails ? request.owner_name : shortName(request.owner_name),
-      ...(canSeeDetails ? privateDetails(request) : {})
+      owner_name: isOwner || isAdmin ? request.owner_name : shortName(request.owner_name),
+      ...(isOwner || isAdmin ? privateDetails(request) : {}),
+      ...(canCall ? { contact_phone: request.contact_phone } : {})
     },
-    isOwner, isAdmin, canSeeDetails, activeElsewhere, match: match || null,
-    people: people.map((m) => matchedDonor(m, isAdmin)),
+    isOwner, isAdmin, canCall, compatible, readiness,
     donorGroups: blood.donorsFor(request.blood_group),
-    compatible: Boolean(user?.isDonor) && blood.canGive(user.blood_group, request.blood_group),
-    readiness: user?.isDonor ? blood.readiness(user) : null
+    nearby: isOwner && open ? await donorsToCall(request, { city: request.city, limit: 6 }) : null
   });
 };
 
 exports.donors = async (req, res) => {
-  // Someone with an open request can choose it here and invite donors to it.
+  // Someone with an open request can choose it here to see whom they can call.
   const [mine] = req.user
-    ? await pool.query("SELECT id, patient_name, blood_group, city FROM request_overview WHERE user_id = ? AND state = 'open' ORDER BY needed_by", [req.user.id]) : [[]];
+    ? await pool.query("SELECT id, user_id, patient_name, blood_group, city, hospital_name, needed_by FROM request_overview WHERE user_id = ? AND state = 'open' ORDER BY needed_by", [req.user.id]) : [[]];
   const chosen = mine.find((r) => String(r.id) === req.query.request) || null;
   const city = req.query.city === undefined && chosen ? chosen.city : cityName(req.query.city);
   const wanted = group(req.query.group);
-  const where = [`u.active AND ${blood.READY_SQL} AND d.blood_group IN (?) AND u.id <> ?`];
-  const params = [chosen ? blood.donorsFor(chosen.blood_group) : blood.GROUPS, req.user?.id || 0];
+  if (chosen) {
+    let pager;
+    const found = await donorsToCall(chosen, { group: wanted, city, limit: PAGE_SIZE, offset: (total) => { const { offset, ...rest } = paging(req, total); pager = rest; return offset; } });
+    return res.json({ donors: found.donors, quiet: found.quiet, mine, chosen, city, pager });
+  }
+  // Everyone else sees who is ready, but no numbers.
+  const where = [`u.active AND ${blood.READY_SQL} AND u.id <> ?`];
+  const params = [req.user?.id || 0];
   if (wanted) { where.push('d.blood_group = ?'); params.push(wanted); }
   if (city) { where.push('u.city LIKE ?'); params.push(startsWith(city)); }
   const sql = `FROM users u JOIN donor_profiles d ON d.user_id = u.id WHERE ${where.join(' AND ')}`;
   const [[{ total }]] = await pool.query(`SELECT COUNT(*) AS total ${sql}`, params);
   const { offset, ...pager } = paging(req, total);
-  const [rows] = await pool.query(
-    `SELECT u.id, u.name, u.city, d.blood_group,
-            (SELECT COUNT(*) FROM matches m WHERE m.donor_id = u.id AND m.status = 'donated') AS donations,
-            (SELECT status FROM matches m WHERE m.donor_id = u.id AND m.request_id = ?) AS match_status
-     ${sql} ORDER BY donations DESC, u.name LIMIT ? OFFSET ?`, [chosen?.id || 0, ...params, PAGE_SIZE, offset]);
-  res.json({ donors: rows.map((d) => ({ ...d, name: shortName(d.name) })), mine, chosen, city, pager });
+  const [rows] = await pool.query(`SELECT u.id, u.name, u.city, d.blood_group, ${DONATIONS} ${sql} ORDER BY donations DESC, u.name LIMIT ? OFFSET ?`, [...params, PAGE_SIZE, offset]);
+  res.json({ donors: rows.map((d) => ({ ...d, name: shortName(d.name) })), quiet: 0, mine, chosen, city, pager });
 };
 
 exports.community = async (req, res) => {
   const isDate = (v) => /^\d{4}-\d{2}-\d{2}$/.test(v || '') && blood.ageFrom(v) !== null;
-  const where = ["m.status = 'donated'"];
+  const where = ['TRUE'];
   const params = [];
   const wanted = group(req.query.group);
   if (wanted) { where.push('d.blood_group = ?'); params.push(wanted); }
-  if (isDate(req.query.from)) { where.push('m.donated_on >= ?'); params.push(req.query.from); }
-  if (isDate(req.query.to)) { where.push('m.donated_on <= ?'); params.push(req.query.to); }
-  const sql = `FROM matches m JOIN users u ON u.id = m.donor_id JOIN requests r ON r.id = m.request_id
+  if (isDate(req.query.from)) { where.push('n.donated_on >= ?'); params.push(req.query.from); }
+  if (isDate(req.query.to)) { where.push('n.donated_on <= ?'); params.push(req.query.to); }
+  const sql = `FROM donations n JOIN users u ON u.id = n.donor_id
                LEFT JOIN donor_profiles d ON d.user_id = u.id WHERE ${where.join(' AND ')}`;
   const [[{ total }]] = await pool.query(`SELECT COUNT(*) AS total ${sql}`, params);
   const { offset, ...pager } = paging(req, total);
   const [donations] = await pool.query(
-    `SELECT u.name, u.active, d.blood_group, m.donated_on, r.city ${sql} ORDER BY m.donated_on DESC, m.id DESC LIMIT ? OFFSET ?`, [...params, PAGE_SIZE, offset]);
+    `SELECT u.name, u.active, d.blood_group, n.donated_on, n.city ${sql} ORDER BY n.donated_on DESC, n.id DESC LIMIT ? OFFSET ?`, [...params, PAGE_SIZE, offset]);
   const [top] = await pool.query(
     `SELECT u.name, u.city, d.blood_group, COUNT(*) AS units, RANK() OVER (ORDER BY COUNT(*) DESC) AS place
-     FROM matches m JOIN users u ON u.id = m.donor_id JOIN donor_profiles d ON d.user_id = u.id
-     WHERE m.status = 'donated' AND u.active GROUP BY u.id ORDER BY units DESC, MAX(m.donated_on) DESC LIMIT 5`);
+     FROM donations n JOIN users u ON u.id = n.donor_id JOIN donor_profiles d ON d.user_id = u.id
+     WHERE u.active GROUP BY u.id ORDER BY units DESC, MAX(n.donated_on) DESC LIMIT 5`);
   res.json({
     donations: donations.map(({ active, ...d }) => ({ ...d, name: active ? shortName(d.name) : 'Former member' })),
     top: top.map((d) => ({ ...d, name: shortName(d.name), tier: blood.tier(d.units) })), pager
@@ -135,21 +145,14 @@ exports.dashboard = async (req, res) => {
     "SELECT * FROM request_overview WHERE user_id = ? ORDER BY FIELD(state, 'open', 'expired', 'fulfilled', 'cancelled'), IF(state = 'open', needed_by, NULL), id DESC", [user.id]);
   const requests = rows.map(ownRequest);
 
-  const data = { requests, readiness: null, active: null, invites: [], matching: [], history: [] };
+  const data = { requests, readiness: null, matching: [], history: [] };
   if (user.isDonor) {
     data.readiness = blood.readiness(user);
-    const [links] = await pool.query(
-      `SELECT m.status AS match_status, m.donated_on, r.* FROM matches m JOIN request_overview r ON r.id = m.request_id
-       WHERE m.donor_id = ? ORDER BY m.donated_on DESC, m.id DESC`, [user.id]);
-    const pick = (test) => links.filter(test).map((l) => ({ ...publicRequest(l), donated_on: l.donated_on }));
-    [data.active = null] = pick((l) => l.match_status === 'offered');
-    data.invites = pick((l) => l.match_status === 'invited' && l.state === 'open');
-    data.history = pick((l) => l.match_status === 'donated');
-    if (data.readiness.ready && !data.active) {
+    [data.history] = await pool.query('SELECT donated_on, city, donated_on = CURDATE() AS today FROM donations WHERE donor_id = ? ORDER BY donated_on DESC', [user.id]);
+    if (data.readiness.ready) {
       const [matching] = await pool.query(
-        `SELECT * FROM request_overview r WHERE state = 'open' AND donated + offered < units AND user_id <> ? AND blood_group IN (?)
-           AND NOT EXISTS (SELECT 1 FROM matches m WHERE m.request_id = r.id AND m.donor_id = ? AND m.status IN ('invited', 'declined'))
-         ORDER BY city = ? DESC, needed_by LIMIT 4`, [user.id, blood.GIVES_TO[user.blood_group], user.id, user.city]);
+        `SELECT * FROM request_overview r WHERE state = 'open' AND user_id <> ? AND blood_group IN (?)
+         ORDER BY city = ? DESC, needed_by LIMIT 4`, [user.id, blood.GIVES_TO[user.blood_group], user.city]);
       data.matching = matching.map(publicRequest);
     }
   }

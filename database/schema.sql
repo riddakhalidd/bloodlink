@@ -22,6 +22,7 @@ CREATE TABLE donor_profiles (
   gender ENUM('male', 'female', 'other') NOT NULL,
   available BOOLEAN NOT NULL DEFAULT TRUE,
   last_donation DATE,
+  share_phone BOOLEAN NOT NULL DEFAULT FALSE, -- the donor agreed that families may see their number
   INDEX (blood_group),
   FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
 );
@@ -34,6 +35,7 @@ CREATE TABLE requests (
   patient_gender ENUM('male', 'female', 'other') NOT NULL,
   blood_group ENUM('A+','A-','B+','B-','AB+','AB-','O+','O-') NOT NULL,
   units INT NOT NULL,
+  received INT NOT NULL DEFAULT 0,
   hospital_name VARCHAR(120) NOT NULL,
   city VARCHAR(50) NOT NULL,
   contact_phone VARCHAR(20) NOT NULL,
@@ -42,22 +44,20 @@ CREATE TABLE requests (
   status ENUM('open', 'fulfilled', 'cancelled') NOT NULL DEFAULT 'open',
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   CHECK (units BETWEEN 1 AND 10),
+  CHECK (received BETWEEN 0 AND units),
   INDEX (status, city, blood_group),
   FOREIGN KEY (user_id) REFERENCES users (id)
 );
 
--- One donor's link to one request. One donor gives one unit.
--- invited -> offered -> donated, or declined / withdrawn / released along the way.
-CREATE TABLE matches (
+-- Donors record this themselves with "I donated today".
+CREATE TABLE donations (
   id INT AUTO_INCREMENT PRIMARY KEY,
-  request_id INT NOT NULL,
   donor_id INT NOT NULL,
-  status ENUM('invited', 'offered', 'donated', 'declined', 'withdrawn', 'released') NOT NULL,
-  donated_on DATE,
-  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-  UNIQUE (request_id, donor_id),
-  INDEX (donor_id, status),
-  FOREIGN KEY (request_id) REFERENCES requests (id),
+  donated_on DATE NOT NULL,
+  city VARCHAR(50) NOT NULL,
+  previous_donation DATE, -- put back if the donor presses undo
+  UNIQUE (donor_id, donated_on),
+  INDEX (donated_on),
   FOREIGN KEY (donor_id) REFERENCES users (id)
 );
 
@@ -78,10 +78,8 @@ CREATE TABLE sessions (
   expires_at DATETIME NOT NULL
 );
 
--- Every request with its progress. "expired" means the date passed before it was filled.
+-- Every request with its owner. "expired" means the date passed before it was filled.
 CREATE VIEW request_overview AS
 SELECT r.*, u.name AS owner_name,
-       (SELECT COUNT(*) FROM matches m WHERE m.request_id = r.id AND m.status = 'donated') AS donated,
-       (SELECT COUNT(*) FROM matches m WHERE m.request_id = r.id AND m.status = 'offered') AS offered,
        CASE WHEN r.status = 'open' AND r.needed_by < CURDATE() THEN 'expired' ELSE r.status END AS state
 FROM requests r JOIN users u ON u.id = r.user_id;
