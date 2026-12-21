@@ -54,7 +54,7 @@ export function setBack(back) {
 
 const footer = html`<div class="container footer-grid">
     <div class="footer-brand">${brand('logo', 'logo-mark')}<p>Connecting blood donors with those in need.</p></div>
-    <nav aria-label="Get help"><h2>Need blood</h2><ul><li><a href="/requests/new">Request blood</a></li><li><a href="/donors">Find donors</a></li><li><a href="/register/hospital">Register a hospital</a></li></ul></nav>
+    <nav aria-label="Get help"><h2>Need blood</h2><ul><li><a href="/requests/new">Request blood</a></li><li><a href="/donors">Find donors</a></li><li><a href="/register/requester">Register to request</a></li></ul></nav>
     <nav aria-label="Give blood"><h2>Give blood</h2><ul><li><a href="/requests">Open requests</a></li><li><a href="/can-i-donate">Can I donate?</a></li><li><a href="/register/donor">Become a donor</a></li></ul></nav>
     <nav aria-label="BloodLink"><h2>BloodLink</h2><ul><li><a href="/community">Community</a></li><li><a href="/about">About</a></li></ul></nav>
   </div>
@@ -131,6 +131,15 @@ function watchAlerts() {
   }, 30000);
 }
 
+// Chrome may have prepared this page before the click. If something changed since then, or it is over a minute old, get it again.
+if (document.prerendering) {
+  document.addEventListener('prerenderingchange', () => {
+    let changed = 0;
+    try { changed = Number(sessionStorage.getItem('changed')); } catch { /* storage blocked */ }
+    if (changed > performance.timeOrigin || Date.now() - performance.timeOrigin > 60000) location.reload();
+  });
+}
+
 function draw(user) {
   render(document.getElementById('site-header'), header(user));
   setBack(backLink(user));
@@ -152,7 +161,8 @@ export async function start(run) {
   const main = document.getElementById('main');
   let user = null;
   let failure;
-  try { ({ user } = await api('/api/me')); } catch (error) { failure = error; }
+  const visitor = document.getElementById('visitor');
+  try { ({ user } = visitor ? JSON.parse(visitor.textContent) : await api('/api/me')); } catch (error) { failure = error; }
   draw(user);
   try {
     if (failure) throw failure;

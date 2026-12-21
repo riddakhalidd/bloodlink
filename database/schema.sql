@@ -2,14 +2,12 @@
 
 CREATE TABLE users (
   id INT AUTO_INCREMENT PRIMARY KEY,
-  role ENUM('person', 'hospital', 'admin') NOT NULL,
+  role ENUM('person', 'admin') NOT NULL,
   name VARCHAR(100) NOT NULL,
   phone VARCHAR(20) NOT NULL UNIQUE,
   cnic VARCHAR(15) UNIQUE,
   password_hash VARCHAR(100) NOT NULL,
   city VARCHAR(50) NOT NULL,
-  address VARCHAR(255),
-  verified BOOLEAN NOT NULL DEFAULT FALSE,
   active BOOLEAN NOT NULL DEFAULT TRUE,
   reset_requested BOOLEAN NOT NULL DEFAULT FALSE,
   must_change_password BOOLEAN NOT NULL DEFAULT FALSE,
@@ -82,7 +80,7 @@ CREATE TABLE sessions (
 
 -- Every request with its progress. "expired" means the date passed before it was filled.
 CREATE VIEW request_overview AS
-SELECT r.*, u.name AS owner_name, u.role AS owner_role, u.verified AS owner_verified,
+SELECT r.*, u.name AS owner_name,
        (SELECT COUNT(*) FROM matches m WHERE m.request_id = r.id AND m.status = 'donated') AS donated,
        (SELECT COUNT(*) FROM matches m WHERE m.request_id = r.id AND m.status = 'offered') AS offered,
        CASE WHEN r.status = 'open' AND r.needed_by < CURDATE() THEN 'expired' ELSE r.status END AS state

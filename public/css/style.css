@@ -1,7 +1,7 @@
 /* BloodLink
    1. Setup          2. Text and buttons   3. Header, footer, phone tabs
    4. Blood bag      5. Home               6. Lists and tables
-   7. One request    8. Forms and filters  9. Dashboards and charts
+   7. One request    8. Forms and filters  9. Dashboards
    10. Other pages   11. Dialogs and messages                              */
 
 /* 1. Setup ------------------------------------------------------------- */
@@ -61,9 +61,6 @@ a { color: var(--red-dark); text-underline-offset: 3px; }
 .section-head, .page-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; margin-bottom: 16px; }
 .block > h2 { margin-bottom: 14px; }
 .icon { flex: none; width: 1.2em; height: 1.2em; }
-.verified, .unverified { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; }
-.verified { color: #14522a; }
-.unverified { color: #6b4a00; }
 
 .actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 10px 24px; border: 2px solid var(--red-dark); border-radius: 30px; background: var(--red-dark); color: var(--white); font-weight: 600; line-height: 1.3; text-align: center; text-decoration: none; transition: background-color .15s, color .15s, transform .1s; }
@@ -353,7 +350,7 @@ input:not([type=radio], [type=checkbox]):focus, select:focus, textarea:focus { b
 .filters .button { min-height: 50px; }
 @media (max-width: 620px) { .filters .field { flex-basis: 40%; } .filters .grow { flex-basis: 100%; } .filters .button { flex: 1; } }
 
-/* 9. Dashboards and charts --------------------------------------------------- */
+/* 9. Dashboards --------------------------------------------------- */
 .status-band { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 16px 28px; padding: 24px clamp(18px, 4vw, 36px); border-radius: 16px; background: var(--blush); }
 .status-band .bag { width: 84px; }
 .status-band > img { width: 92px; }
@@ -373,16 +370,6 @@ input:not([type=radio], [type=checkbox]):focus, select:focus, textarea:focus { b
 .numbers div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: 18px 16px 18px 0; }
 .numbers dt { color: var(--muted); }
 .numbers dd { color: var(--red-dark); font: 900 2.5rem/1.1 var(--display); }
-.charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 40px; }
-.chart figcaption { margin-bottom: 14px; font-weight: 700; font-size: 1.1rem; }
-.chart svg { width: 100%; height: auto; }
-.chart-base { stroke: var(--field-line); }
-.chart-hit { fill: transparent; }
-.chart-bar { fill: var(--red); }
-.chart-col:hover .chart-bar { fill: var(--wine); }
-.chart-value, .chart-zero, .chart-label { font: 600 17px var(--body); fill: var(--ink); }
-.chart-zero, .chart-label { fill: var(--muted); font-weight: 400; }
-.chart-empty { padding: 28px 0; color: var(--muted); }
 
 /* 10. Other pages -------------------------------------------------------------- */
 .doors { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 20px; }

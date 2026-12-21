@@ -2,7 +2,7 @@
 import { api, early } from '../api.js';
 import { html, render } from '../html.js';
 import { date, neededText, phone, plural } from '../format.js';
-import { icon, requestBag, stateBadge, verifiedBadge } from '../components.js';
+import { icon, requestBag, stateBadge } from '../components.js';
 import { setBack, start } from '../layout.js';
 
 const id = location.pathname.split('/')[2];
@@ -17,12 +17,10 @@ const link = (href, label, style = '') => html`<a class="button ${style}" href="
 const row = (term, value) => html`<div><dt>${term}</dt><dd>${value}</dd></div>`;
 
 function details({ request: r, canSeeDetails, donorGroups }) {
-  const owner = r.owner_role === 'hospital'
-    ? html`${r.owner_name} ${r.owner_verified ? verifiedBadge() : html`<span class="unverified">Not verified yet</span>`}` : r.owner_name;
   return html`<dl class="details">
     ${row('Hospital', `${r.hospital_name}, ${r.city}`)}
     ${row('When', `${neededText(r.needed_by)} (${date(r.needed_by)})`)}
-    ${row('Requested by', owner)}
+    ${row('Requested by', r.owner_name)}
     ${row('Donors who match', donorGroups.join(', '))}
     ${canSeeDetails && html`
       ${row('Patient', `${r.patient_name}, ${r.patient_age === 0 ? 'under 1 year' : plural(r.patient_age, 'year')}, ${r.patient_gender}`)}
@@ -79,7 +77,6 @@ function nextStep({ request: r, isOwner, isAdmin, match, activeElsewhere, compat
       ${action({ send: `/api/admin/requests/${r.id}/close`, label: 'Close request', style: 'button-quiet', title: 'Close this request?', confirm: 'The requester and waiting donors will be told. This cannot be undone.', yes: 'Close request' })}`;
   }
   if (!user) return html`<h2>Can you help?</h2><p>Log in or join as a donor to offer. You will then see the contact number.</p>${link(`/login?next=/requests/${r.id}`, 'Log in to help')}${link('/register/donor', 'Become a donor', 'button-quiet')}`;
-  if (user.role === 'hospital') return html`<h2>For donors</h2><p>Only personal accounts can offer to donate.</p>`;
   if (!user.isDonor) return html`<h2>Can you help?</h2><p>Add your donor details once, then you can offer to donate.</p>${link('/profile#donor', 'Become a donor')}`;
   if (user.blood_group === 'unknown') return html`<h2>Add your blood group</h2><p>We need it to know who you can help.</p>${link('/profile#donor', 'Update my profile')}`;
   if (!compatible) return html`<h2>Your group does not match</h2><p>${user.blood_group} blood cannot go to a ${r.blood_group} patient. You can still share this with someone who can help.</p>${link('/requests?match=1', 'See who I can help')}`;

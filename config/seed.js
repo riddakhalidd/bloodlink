@@ -44,9 +44,9 @@ module.exports = async function seed(db) {
 
   const ali = await addUser('person', 'Ali Khan', '03000000101', 'Lahore', { cnic: cnic(101) });
   const hira = await addUser('person', 'Hira Saleem', '03000000102', 'Karachi', { cnic: cnic(102) });
-  const cityCare = await addUser('hospital', 'City Care Hospital', '0420000001', 'Lahore', { address: '12 Demo Road', verified: true });
-  const hope = await addUser('hospital', 'Hope Medical Centre', '0210000002', 'Karachi', { address: '45 Sample Street', verified: true });
-  const green = await addUser('hospital', 'Green Valley Clinic', '0510000003', 'Islamabad', { address: '7 Example Avenue' });
+  const kashif = await addUser('person', 'Kashif Shah', '03000000103', 'Lahore', { cnic: cnic(103) });
+  const nida = await addUser('person', 'Nida Zubair', '03000000104', 'Karachi', { cnic: cnic(104) });
+  const omar = await addUser('person', 'Omar Akram', '03000000105', 'Islamabad', { cnic: cnic(105) });
 
   const addRequest = async (owner, patient, age, gender, group, units, hospital, city, neededIn, createdAgo, status = 'open', note = null) => {
     const [r] = await db.query('INSERT INTO requests SET ?', {
@@ -62,15 +62,15 @@ module.exports = async function seed(db) {
 
   // Finished requests
   const past = [
-    [cityCare, 'Ahmed Raza', 34, 'male', 'O+', 1, 'City Care Hospital', 'Lahore', 100, [['Hamza Tariq', 100]]],
-    [hope, 'Nadia Hussain', 27, 'female', 'A+', 1, 'Hope Medical Centre', 'Karachi', 44, [['Ayesha Noor', 44]]],
-    [green, 'Imran Yousaf', 52, 'male', 'B+', 1, 'Green Valley Clinic', 'Islamabad', 32, [['Usman Sheikh', 32]]],
-    [cityCare, 'Sana Javed', 19, 'female', 'AB+', 1, 'City Care Hospital', 'Lahore', 6, [['Zainab Raza', 6]]],
-    [cityCare, 'Adeel Zafar', 29, 'male', 'O-', 1, 'City Care Hospital', 'Lahore', 150, [['Sara Malik', 150]]],
-    [cityCare, 'Lubna Aziz', 47, 'female', 'B+', 1, 'City Care Hospital', 'Lahore', 95, [['Talha Saeed', 95]]],
+    [kashif, 'Ahmed Raza', 34, 'male', 'O+', 1, 'City Care Hospital', 'Lahore', 100, [['Hamza Tariq', 100]]],
+    [nida, 'Nadia Hussain', 27, 'female', 'A+', 1, 'Hope Medical Centre', 'Karachi', 44, [['Ayesha Noor', 44]]],
+    [omar, 'Imran Yousaf', 52, 'male', 'B+', 1, 'Green Valley Clinic', 'Islamabad', 32, [['Usman Sheikh', 32]]],
+    [kashif, 'Sana Javed', 19, 'female', 'AB+', 1, 'City Care Hospital', 'Lahore', 6, [['Zainab Raza', 6]]],
+    [kashif, 'Adeel Zafar', 29, 'male', 'O-', 1, 'City Care Hospital', 'Lahore', 150, [['Sara Malik', 150]]],
+    [kashif, 'Lubna Aziz', 47, 'female', 'B+', 1, 'City Care Hospital', 'Lahore', 95, [['Talha Saeed', 95]]],
     [ali, 'Yasir Khan', 61, 'male', 'B-', 1, 'City Care Hospital', 'Lahore', 200, [['Danish Farooq', 200]]],
-    [hope, 'Farah Zubair', 45, 'female', 'O-', 1, 'Hope Medical Centre', 'Karachi', 130, [['Hassan Mir', 130]]],
-    [cityCare, 'Rehan Akbar', 38, 'male', 'O+', 1, 'City Care Hospital', 'Lahore', 290, [['Sara Malik', 290]]]
+    [nida, 'Farah Zubair', 45, 'female', 'O-', 1, 'Hope Medical Centre', 'Karachi', 130, [['Hassan Mir', 130]]],
+    [kashif, 'Rehan Akbar', 38, 'male', 'O+', 1, 'City Care Hospital', 'Lahore', 290, [['Sara Malik', 290]]]
   ];
   for (const [owner, patient, age, gender, group, units, hospital, city, ago, gifts] of past) {
     const id = await addRequest(owner, patient, age, gender, group, units, hospital, city, 2 - ago, ago + 2, 'fulfilled');
@@ -78,12 +78,12 @@ module.exports = async function seed(db) {
   }
 
   // Open requests
-  await addRequest(cityCare, 'Fahad Nawaz', 41, 'male', 'O-', 2, 'City Care Hospital', 'Lahore', 1, 0, 'open', 'Surgery is planned for tomorrow afternoon. Please come to the blood bank on the ground floor.');
-  const kamran = await addRequest(cityCare, 'Kamran Shah', 60, 'male', 'O+', 4, 'City Care Hospital', 'Lahore', 3, 2);
+  await addRequest(kashif, 'Fahad Nawaz', 41, 'male', 'O-', 2, 'City Care Hospital', 'Lahore', 1, 0, 'open', 'Surgery is planned for tomorrow afternoon. Please come to the blood bank on the ground floor.');
+  const kamran = await addRequest(kashif, 'Kamran Shah', 60, 'male', 'O+', 4, 'City Care Hospital', 'Lahore', 3, 2);
   await addRequest(hira, 'Rabia Anwar', 8, 'female', 'A-', 1, 'Hope Medical Centre', 'Karachi', 2, 0);
   await addRequest(ali, 'Baby Hassan', 0, 'male', 'B+', 1, 'City Care Hospital', 'Lahore', 5, 0, 'open', 'For my nephew. Thank you for any help.');
-  await addRequest(green, 'Mehwish Akram', 31, 'female', 'AB-', 2, 'Green Valley Clinic', 'Islamabad', 6, 1);
-  const salman = await addRequest(hope, 'Salman Butt', 55, 'male', 'A+', 3, 'Hope Medical Centre', 'Karachi', 9, 2);
+  await addRequest(omar, 'Mehwish Akram', 31, 'female', 'AB-', 2, 'Green Valley Clinic', 'Islamabad', 6, 1);
+  const salman = await addRequest(nida, 'Salman Butt', 55, 'male', 'A+', 3, 'Hope Medical Centre', 'Karachi', 9, 2);
   await addMatch(kamran, 'Saad Rehman', 'donated', 1);
   await addMatch(kamran, 'Amna Waqar', 'donated', 1);
   await addMatch(salman, 'Junaid Alvi', 'donated', 1);
@@ -91,7 +91,7 @@ module.exports = async function seed(db) {
   await addMatch(kamran, 'Hamza Tariq', 'invited');
 
   await db.query('INSERT INTO notifications (user_id, message, link) VALUES ?', [[
-    [donors['Hamza Tariq'], 'City Care Hospital invited you to donate for an O+ request in Lahore.', `/requests/${kamran}`],
-    [cityCare, 'Maryam Iqbal offered to donate for Kamran Shah.', `/requests/${kamran}`]
+    [donors['Hamza Tariq'], 'Kashif S. invited you to donate for an O+ request in Lahore.', `/requests/${kamran}`],
+    [kashif, 'Maryam Iqbal offered to donate for Kamran Shah.', `/requests/${kamran}`]
   ]]);
 };

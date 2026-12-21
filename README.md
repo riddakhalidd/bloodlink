@@ -1,6 +1,6 @@
 # BloodLink
 
-BloodLink connects blood donors with patients and hospitals who need them.
+BloodLink connects blood donors with patients who need them.
 Built with plain HTML, CSS and JavaScript in the browser, and Node.js, Express and MySQL on the server.
 There is no framework or template engine.
 
@@ -29,16 +29,16 @@ Every demo password is `demo1234`.
 | Donor who is resting (Zainab, AB+) | 03000000005 |
 | Donor with an open offer (Maryam, O+) | 03000000007 |
 | Requester (Ali) | 03000000101 |
-| Hospital (City Care Hospital) | 0420000001 |
+| Requester with donors on the way (Kashif) | 03000000103 |
 | Admin (only on your own computer) | 03000000000 |
 
 All names, CNICs and phone numbers in the demo data are made up.
 
 ## A good demo, in 2 minutes
 
-1. Log in as **City Care Hospital** and post a request for O+ blood in Lahore.
+1. Log in as **Kashif** and post a request for O+ blood in Lahore.
 2. In a private window, log in as **Sara**. She has a new alert. Open it and offer to donate.
-3. Back in the hospital window, open the request. Sara's number is now visible. Confirm her donation.
+3. Back in the first window, open the request. Sara's number is now visible. Confirm her donation.
 4. The bag fills up. Sara now rests for 112 days and disappears from the donor list.
 
 ## How a request works

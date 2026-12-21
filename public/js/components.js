@@ -5,7 +5,6 @@ import { date, daysFromToday, neededText, plural } from './format.js';
 export const icon = (name) =>
   html`<svg class="icon" aria-hidden="true" focusable="false"><use href="/images/icons.svg#${name}"></use></svg>`;
 
-export const verifiedBadge = (text = 'Verified') => html`<span class="verified">${icon('shield-check')}${text}</span>`;
 
 const STATES = { open: 'Open', expired: 'Date passed', fulfilled: 'Complete', cancelled: 'Cancelled' };
 export const stateBadge = (state) => html`<span class="state state-${state}">${STATES[state]}</span>`;
@@ -42,7 +41,6 @@ function requestRow(r) {
       <ul class="facts">
         <li>${icon('map-pin')}${r.city}</li>
         <li>${icon('calendar')}${neededText(r.needed_by)}</li>
-        ${r.owner_verified && html`<li>${verifiedBadge('Verified hospital')}</li>`}
       </ul>
     </div>
     <p class="request-units">
@@ -86,25 +84,4 @@ export function pager({ page, pages }) {
     <span>Page ${page} of ${pages}</span>
     ${page < pages && html`<a class="button button-quiet" href="${link(page + 1)}" rel="next">Next</a>`}
   </nav>`;
-}
-
-// Simple columns. The value is printed on each one.
-export function chart({ heading, data, emptyText }) {
-  if (data.every((d) => !d.value)) return html`<figure class="chart"><figcaption>${heading}</figcaption><p class="chart-empty">${emptyText}</p></figure>`;
-  const max = Math.max(...data.map((d) => d.value));
-  const step = 600 / data.length;
-  const wide = Math.min(44, step * 0.6);
-  const column = (d, i) => {
-    const h = d.value ? Math.max(6, Math.round((145 * d.value) / max)) : 0;
-    const x = step * i + step / 2;
-    return html`<g class="chart-col"><title>${d.label}: ${plural(d.value, 'unit')}</title>
-      <rect class="chart-hit" x="${step * i}" y="0" width="${step}" height="215"></rect>
-      ${h > 0 && html`<path class="chart-bar" d="M${x - wide / 2} 184v${4 - h}q0 -4 4 -4h${wide - 8}q4 0 4 4v${h - 4}z"></path>`}
-      <text class="${d.value ? 'chart-value' : 'chart-zero'}" x="${x}" y="${175 - h}" text-anchor="middle">${d.value}</text>
-      <text class="chart-label" x="${x}" y="208" text-anchor="middle">${d.label.replace('-', '−')}</text></g>`;
-  };
-  return html`<figure class="chart"><figcaption>${heading}</figcaption>
-    <svg viewBox="0 0 600 220" role="img" aria-label="${heading}: ${data.map((d) => `${d.label} ${d.value}`).join(', ')}">
-      <line class="chart-base" x1="0" y1="184.5" x2="600" y2="184.5"></line>${data.map(column)}
-    </svg></figure>`;
 }

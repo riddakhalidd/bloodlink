@@ -13,17 +13,8 @@ start(async (user) => {
     return;
   }
 
-  const hospital = user.role === 'hospital';
   const details = $('details').querySelector('form');
-  if (hospital) {
-    details.querySelector('label[for="name"]').textContent = 'Hospital name';
-    details.elements.phone.dataset.mask = 'phone';
-    $('address-field').hidden = false;
-    if (user.verified) $('extra').textContent = 'If you change the name, an admin must verify you again.';
-  } else {
-    $('address-field').remove();
-    if (user.cnic) $('extra').textContent = `CNIC: ${user.cnic}`;
-  }
+  if (user.cnic) $('extra').textContent = `CNIC: ${user.cnic}`;
   fillForm(details, user);
   $('details').hidden = false;
   $('delete').hidden = user.role === 'admin';

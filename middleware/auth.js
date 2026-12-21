@@ -6,7 +6,7 @@ async function loadUser(req, res, next) {
   req.user = null;
   if (req.session.userId) {
     const [[user]] = await pool.query(
-      `SELECT u.id, u.role, u.name, u.phone, u.cnic, u.city, u.address, u.verified, u.must_change_password,
+      `SELECT u.id, u.role, u.name, u.phone, u.cnic, u.city, u.must_change_password,
               d.blood_group, d.dob, d.gender, d.available, d.last_donation,
               (SELECT COUNT(*) FROM notifications n WHERE n.user_id = u.id AND NOT n.is_read) AS unread
        FROM users u LEFT JOIN donor_profiles d ON d.user_id = u.id
@@ -18,7 +18,7 @@ async function loadUser(req, res, next) {
 
 const wants = (req) => (req.originalUrl.startsWith('/api') ? 'json' : 'page');
 
-// allow() = any account. allow('hospital') = only that role.
+// allow() = any account. allow('admin') = only that role.
 const allow = (...roles) => (req, res, next) => {
   if (!req.user) {
     if (wants(req) === 'json') throw new AppError(401, 'Please log in first.');

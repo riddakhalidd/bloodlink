@@ -17,14 +17,13 @@ router.get('/community', data.community);
 // Accounts
 router.post('/register/donor', account.registerDonor);
 router.post('/register/requester', account.registerRequester);
-router.post('/register/hospital', account.registerHospital);
 router.post('/login', account.login);
 router.post('/logout', account.logout);
 router.post('/password-reset', account.requestReset);
 
 // Everything below needs an account
 router.use(allow());
-router.get('/dashboard', allow('person', 'hospital'), data.dashboard);
+router.get('/dashboard', allow('person'), data.dashboard);
 router.get('/profile', data.profile);
 router.put('/profile', account.updateProfile);
 router.delete('/profile', account.deleteAccount);
@@ -37,7 +36,7 @@ router.get('/notifications/count', notifications.count);
 router.post('/notifications/read', notifications.read);
 
 // Requests
-const canRequest = allow('person', 'hospital');
+const canRequest = allow('person');
 router.post('/requests', canRequest, requests.create);
 router.put('/requests/:id', canRequest, requests.update);
 router.post('/requests/:id/cancel', canRequest, requests.cancel);
@@ -53,7 +52,6 @@ router.post('/matches/:id/confirm', requests.confirm);
 // Admin
 router.use('/admin', allow('admin'));
 router.get('/admin/users', data.adminUsers);
-router.put('/admin/users/:id/verified', admin.verify);
 router.put('/admin/users/:id/active', admin.setActive);
 router.post('/admin/users/:id/password', admin.resetPassword);
 router.post('/admin/requests/:id/close', admin.removeRequest);

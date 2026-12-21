@@ -3,7 +3,7 @@ const path = require('path');
 const compression = require('compression');
 const express = require('express');
 const session = require('express-session');
-const { sendPage, version } = require('./lib/pages');
+const { sendPage, version, prepare } = require('./lib/pages');
 const { setup, explain } = require('./config/setup');
 const { MySqlStore } = require('./lib/sessionStore');
 const { headers, sameSite } = require('./middleware/security');
@@ -30,6 +30,7 @@ app.use(express.static(path.join(__dirname, 'public'), {
     if (production) res.set('Cache-Control', /\.(css|js)$/.test(file) ? 'no-cache' : 'public, max-age=604800');
   }
 }));
+app.get('/prepare.json', (req, res) => res.type('application/speculationrules+json').send(JSON.stringify(prepare)));
 app.use(express.json({ limit: '20kb' }));
 app.use(session({
   store: new MySqlStore(),

@@ -199,8 +199,7 @@ exports.invite = async (req, res) => {
     const [[existing]] = await db.query('SELECT status FROM matches WHERE request_id = ? AND donor_id = ?', [request.id, donor.id]);
     if (existing) throw new AppError(409, 'You have already contacted this donor for this request.');
     await db.query("INSERT INTO matches (request_id, donor_id, status) VALUES (?, ?, 'invited')", [request.id, donor.id]);
-    const from = req.user.role === 'hospital' ? req.user.name : shortName(req.user.name);
-    await notify(donor.id, `${from} invited you to donate for a ${request.blood_group} request in ${request.city}.`, link(request.id), db);
+    await notify(donor.id, `${shortName(req.user.name)} invited you to donate for a ${request.blood_group} request in ${request.city}.`, link(request.id), db);
   });
   res.json({ message: 'Invitation sent.' });
 };

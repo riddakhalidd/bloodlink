@@ -1,7 +1,7 @@
 {
   "name": "bloodlink",
   "version": "3.0.0",
-  "description": "BloodLink - connecting blood donors, patients and hospitals",
+  "description": "BloodLink - connecting blood donors and patients",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

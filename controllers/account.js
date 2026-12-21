@@ -54,15 +54,6 @@ exports.registerRequester = async (req, res) => {
   res.status(201).json({ message: 'Welcome to BloodLink! You can request blood now.', redirect: '/requests/new' });
 };
 
-exports.registerHospital = async (req, res) => {
-  check(req.body, {
-    name: rules.text('Hospital name', 100), phone: rules.phone, city: rules.text('City', 50),
-    address: rules.text('Address', 255), password: rules.password
-  });
-  await createUser(req, { role: 'hospital', address: clean(req.body.address) });
-  res.status(201).json({ message: 'Your hospital is registered. An admin will verify it soon.', redirect: '/dashboard' });
-};
-
 exports.login = async (req, res) => {
   check(req.body, { phone: rules.text('Phone number', 20), password: rules.text('Password', 200) });
   const phone = digits(req.body.phone);
@@ -98,17 +89,8 @@ exports.requestReset = async (req, res) => {
 };
 
 exports.updateProfile = async (req, res) => {
-  const hospital = req.user.role === 'hospital';
-  check(req.body, {
-    name: rules.text('Name', 100), phone: hospital ? rules.phone : rules.mobile, city: rules.text('City', 50),
-    ...(hospital ? { address: rules.text('Address', 255) } : {})
-  });
+  check(req.body, { name: rules.text('Name', 100), phone: rules.mobile, city: rules.text('City', 50) });
   const values = { name: clean(req.body.name), phone: digits(req.body.phone), city: cityName(req.body.city) };
-  if (hospital) {
-    values.address = clean(req.body.address);
-    // A verified hospital that changes its name must be checked again.
-    if (values.name !== req.user.name) values.verified = false;
-  }
   await pool.query('UPDATE users SET ? WHERE id = ?', [values, req.user.id]).catch((err) => { throw duplicate(err); });
   res.json({ message: 'Your details are saved.' });
 };
@@ -170,8 +152,8 @@ exports.deleteAccount = async (req, res) => {
     await db.query('DELETE FROM donor_profiles WHERE user_id = ?', [id]);
     await db.query('DELETE FROM notifications WHERE user_id = ?', [id]);
     await db.query("UPDATE requests SET patient_name = 'Removed', contact_phone = '', note = NULL WHERE user_id = ?", [id]);
-    await db.query(`UPDATE users SET name = 'Former member', phone = CONCAT('deleted-', id), cnic = NULL, address = NULL,
-                    password_hash = '', verified = FALSE, active = FALSE WHERE id = ?`, [id]);
+    await db.query(`UPDATE users SET name = 'Former member', phone = CONCAT('deleted-', id), cnic = NULL,
+                    password_hash = '', active = FALSE WHERE id = ?`, [id]);
   });
   await endSessions(id);
   req.session.destroy(() => {

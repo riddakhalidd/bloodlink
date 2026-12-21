@@ -70,7 +70,7 @@ exports.request = async (req, res) => {
   res.json({
     request: {
       ...publicRequest(request), note: request.note,
-      owner_name: request.owner_role === 'hospital' || canSeeDetails ? request.owner_name : shortName(request.owner_name),
+      owner_name: canSeeDetails ? request.owner_name : shortName(request.owner_name),
       ...(canSeeDetails ? privateDetails(request) : {})
     },
     isOwner, isAdmin, canSeeDetails, activeElsewhere, match: match || null,
@@ -135,20 +135,6 @@ exports.dashboard = async (req, res) => {
     "SELECT * FROM request_overview WHERE user_id = ? ORDER BY FIELD(state, 'open', 'expired', 'fulfilled', 'cancelled'), IF(state = 'open', needed_by, NULL), id DESC", [user.id]);
   const requests = rows.map(ownRequest);
 
-  if (user.role === 'hospital') {
-    const open = requests.filter((r) => r.state === 'open');
-    const need = blood.GROUPS.map((g) => ({ label: g, value: open.filter((r) => r.blood_group === g).reduce((sum, r) => sum + r.units - r.donated, 0) }));
-    const [counts] = await pool.query(
-      `SELECT DATE_FORMAT(m.donated_on, '%Y-%m') AS month, COUNT(*) AS n FROM matches m JOIN requests r ON r.id = m.request_id
-       WHERE r.user_id = ? AND m.status = 'donated' AND m.donated_on >= DATE_FORMAT(CURDATE() - INTERVAL 5 MONTH, '%Y-%m-01') GROUP BY month`, [user.id]);
-    const months = Array.from({ length: 6 }, (_, i) => {
-      const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - 5 + i);
-      const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
-      return { label: d.toLocaleDateString('en-GB', { month: 'short' }), value: counts.find((r) => r.month === key)?.n || 0 };
-    });
-    return res.json({ requests, need, months });
-  }
-
   const data = { requests, readiness: null, active: null, invites: [], matching: [], history: [] };
   if (user.isDonor) {
     data.readiness = blood.readiness(user);
@@ -177,16 +163,16 @@ exports.adminUsers = async (req, res) => {
   const where = ["u.role <> 'admin'", "u.phone NOT LIKE 'deleted-%'"];
   const params = [];
   if (q) { where.push('(u.name LIKE ? OR u.phone LIKE ? OR u.city LIKE ?)'); params.push(...Array(3).fill(`%${startsWith(q)}`)); }
-  const show = { hospitals: "u.role = 'hospital'", people: "u.role = 'person'", blocked: 'NOT u.active', resets: 'u.reset_requested' };
+  const show = { donors: 'd.user_id IS NOT NULL', requesters: 'd.user_id IS NULL', blocked: 'NOT u.active', resets: 'u.reset_requested' };
   if (Object.hasOwn(show, req.query.show)) where.push(show[req.query.show]);
   const sql = `FROM users u LEFT JOIN donor_profiles d ON d.user_id = u.id WHERE ${where.join(' AND ')}`;
   const [[{ total }]] = await pool.query(`SELECT COUNT(*) AS total ${sql}`, params);
   const { offset, ...pager } = paging(req, total);
   const [users] = await pool.query(
-    `SELECT u.id, u.role, u.name, u.phone, u.city, u.address, u.verified, u.active, u.reset_requested, d.blood_group
-     ${sql} ORDER BY u.reset_requested DESC, (u.role = 'hospital' AND NOT u.verified) DESC, u.id DESC LIMIT ? OFFSET ?`, [...params, PAGE_SIZE, offset]);
+    `SELECT u.id, u.role, u.name, u.phone, u.city, u.active, u.reset_requested, d.blood_group
+     ${sql} ORDER BY u.reset_requested DESC, u.id DESC LIMIT ? OFFSET ?`, [...params, PAGE_SIZE, offset]);
   const [[totals]] = await pool.query(`
-    SELECT (SELECT COUNT(*) FROM users WHERE role = 'hospital' AND NOT verified AND active) AS unverified,
+    SELECT (SELECT COUNT(*) FROM users WHERE role = 'person' AND active) AS accounts,
            (SELECT COUNT(*) FROM users WHERE reset_requested) AS resets,
            (SELECT COUNT(*) FROM request_overview WHERE state = 'open') AS open_requests,
            (SELECT COUNT(*) FROM donor_profiles d JOIN users u ON u.id = d.user_id WHERE u.active) AS donors`);

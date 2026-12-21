@@ -9,7 +9,7 @@ const id = location.pathname.match(/^\/requests\/(\d+)\/edit$/)?.[1];
 start(async (user) => {
   if (!id) {
     const group = new URLSearchParams(location.search).get('group');
-    return fillForm(form, { hospital_name: user.role === 'hospital' ? user.name : '', city: user.city, contact_phone: user.phone, blood_group: group });
+    return fillForm(form, { city: user.city, contact_phone: user.phone, blood_group: group });
   }
   const { request } = await api(`/api/requests/${id}`);
   form.dataset.api = `/api/requests/${id}`;

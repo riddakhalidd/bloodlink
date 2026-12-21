@@ -4,6 +4,7 @@ const path = require('path');
 const mysql = require('mysql2/promise');
 const { settings, database, timeZone } = require('./db');
 const seed = require('./seed');
+const upgrade = require('./upgrade');
 const { hash } = require('../lib/password');
 
 // The first admin. Online, the password must be chosen by you, so nobody can guess it.
@@ -27,7 +28,7 @@ async function setup({ reset = false } = {}) {
     await connection.query(`CREATE DATABASE IF NOT EXISTS ${name} CHARACTER SET utf8mb4`);
     await connection.query(`USE ${name}`);
     const [tables] = await connection.query("SHOW TABLES LIKE 'request_overview'");
-    if (tables.length) return;
+    if (tables.length) return await upgrade(connection);
     console.log('Setting up the database for the first time...');
     await connection.query(fs.readFileSync(path.join(__dirname, '../database/schema.sql'), 'utf8'));
     await addAdmin(connection);

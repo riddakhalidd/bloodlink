@@ -25,6 +25,9 @@ export async function api(url, { method = 'GET', body } = {}) {
   }
   const data = await response.json().catch(() => ({}));
   if (!response.ok) throw Object.assign(new Error(data.error || 'Something went wrong. Please try again.'), { status: response.status, fields: data.fields });
+  if (method !== 'GET') {
+    try { sessionStorage.setItem('changed', Date.now()); } catch { /* storage blocked */ }
+  }
   return data;
 }
 

@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>BloodLink | Connecting blood donors with those in need</title>
-    <meta name="description" content="BloodLink connects blood donors with patients and hospitals who need them." />
+    <meta name="description" content="BloodLink connects blood donors with patients who need them." />
     <meta name="theme-color" content="#8b0707" />
     <link rel="icon" href="/images/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/fonts/overlock-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin />
@@ -16,7 +16,6 @@
     <link rel="modulepreload" href="/js/components.js" />
     <link rel="modulepreload" href="/js/layout.js" />
     <link rel="modulepreload" href="/js/messages.js" />
-    <link rel="preload" href="/api/me" as="fetch" crossorigin />
     <link rel="preload" href="/api/home" as="fetch" crossorigin />
     <script type="module" src="/js/pages/home.js"></script>
   </head>
@@ -31,7 +30,7 @@
         <div class="container hero-grid">
           <div class="hero-text">
             <h1>From one life to another.</h1>
-            <p>BloodLink connects patients and hospitals with blood donors, because every donation is a chance to save a life.</p>
+            <p>BloodLink connects patients with blood donors, because every donation is a chance to save a life.</p>
             <div class="actions">
               <a class="button button-big" id="ask-link" href="/requests/new">Request blood</a>
               <a class="button button-big button-quiet" id="give-link" href="/register/donor">Become a donor</a>
@@ -199,7 +198,7 @@
           <ol class="steps">
             <li>
               <h3>Someone asks</h3>
-              <p>A family or hospital says which group, how many units and where.</p>
+              <p>A family says which group, how many units and where.</p>
             </li>
             <li>
               <h3>Donors are matched</h3>

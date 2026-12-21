@@ -12,15 +12,6 @@ async function findUser(id) {
   return user;
 }
 
-exports.verify = async (req, res) => {
-  const user = await findUser(req.params.id);
-  if (user.role !== 'hospital') throw new AppError(400, 'Only hospitals can be verified.');
-  const verified = req.body?.verified === true;
-  await pool.query('UPDATE users SET verified = ? WHERE id = ?', [verified, user.id]);
-  if (verified) await notify(user.id, 'Your hospital is now verified. Donors will see a verified badge.', '/dashboard');
-  res.json({ message: verified ? `${user.name} is verified.` : `${user.name} is no longer verified.` });
-};
-
 exports.setActive = async (req, res) => {
   const user = await findUser(req.params.id);
   const active = req.body?.active === true;

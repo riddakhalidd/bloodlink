@@ -22,15 +22,14 @@ router.get('/forgot-password', guestOnly, page('forgot-password'));
 router.get('/register', guestOnly, page('register'));
 router.get('/register/donor', guestOnly, page('register-donor'));
 router.get('/register/requester', guestOnly, page('register-requester'));
-router.get('/register/hospital', guestOnly, page('register-hospital'));
 
 // Need an account
-router.get('/dashboard', allow('person', 'hospital'), page('dashboard'));
+router.get('/dashboard', allow('person'), page('dashboard'));
 router.get('/profile', allow(), page('profile'));
 router.get('/notifications', allow(), page('notifications'));
 router.get('/admin', allow('admin'), page('admin'));
-router.get('/requests/new', allow('person', 'hospital'), page('request-form'));
-router.get('/requests/:id/edit', allow('person', 'hospital'), async (req, res) => {
+router.get('/requests/new', allow('person'), page('request-form'));
+router.get('/requests/:id/edit', allow('person'), async (req, res) => {
   const request = await findRequest(req.params.id);
   if (request.user_id !== req.user.id) throw new AppError(403, 'Only the person who made this request can edit it.');
   if (request.status !== 'open') return res.redirect(`/requests/${request.id}`);
@@ -45,7 +44,7 @@ router.get('/requests/:id', async (req, res) => {
 const OLD = {
   'page1.html': '/', 'aboutpage.html': '/about', 'dashboard.html': '/dashboard', 'login.html': '/login', 'reqlogin.html': '/login',
   reqlogin: '/login', 'donorreg.html': '/register/donor', 'requester-registration.html': '/register/requester', reqreg: '/register/requester',
-  'hospital.html': '/register/hospital', hospital: '/register/hospital', 'request.html': '/requests/new', request: '/requests/new',
+  'hospital.html': '/register', hospital: '/register', 'register/hospital': '/register', 'request.html': '/requests/new', request: '/requests/new',
   'reqdash.html': '/requests', 'donate.html': '/dashboard', donate: '/dashboard', 'donationhistory.html': '/community',
   donations: '/community', 'donorsearch.html': '/donors', 'hospital/dashboard': '/dashboard'
 };

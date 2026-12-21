@@ -45,7 +45,6 @@ function setupButtons(user) {
   const give = document.getElementById('give-link');
   if (user?.role === 'admin') { ask.href = '/admin'; ask.textContent = 'Open admin'; give.hidden = true; }
   else if (user?.isDonor) { give.href = '/dashboard'; give.textContent = 'See who I can help'; }
-  else if (user?.role === 'hospital') { give.href = '/dashboard'; give.textContent = 'My dashboard'; }
   else if (user) give.href = '/profile#donor';
 }
 

@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>About | BloodLink</title>
-    <meta name="description" content="BloodLink connects blood donors with patients and hospitals who need them." />
+    <meta name="description" content="BloodLink connects blood donors with patients who need them." />
     <meta name="theme-color" content="#8b0707" />
     <link rel="icon" href="/images/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/fonts/overlock-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin />
@@ -17,7 +17,6 @@
     <link rel="modulepreload" href="/js/format.js" />
     <link rel="modulepreload" href="/js/messages.js" />
     <link rel="modulepreload" href="/js/forms.js" />
-    <link rel="preload" href="/api/me" as="fetch" crossorigin />
     <script type="module" src="/js/pages/simple.js"></script>
   </head>
   <body>
@@ -34,7 +33,7 @@
             <h1>About BloodLink</h1>
             <p>
               BloodLink is a blood donation management system dedicated to bridging the gap between blood donors and those in need. Our mission is to
-              create a seamless, efficient, and life-saving platform that connects donors, hospitals, and patients through technology.
+              create a seamless, efficient, and life-saving platform that connects donors and patients through technology.
             </p>
             <p>
               The idea for BloodLink emerged as my semester project, driven by a desire to create something meaningful that can make a real difference
@@ -57,8 +56,8 @@
             <dd>After a donation we stop sending requests for 12 weeks for men and 16 weeks for everyone else.</dd>
           </div>
           <div>
-            <dt>Hospitals are checked</dt>
-            <dd>A hospital only gets the verified badge after an admin has confirmed it.</dd>
+            <dt>Fake requests are removed</dt>
+            <dd>An admin can close any request that looks fake and block the account behind it.</dd>
           </div>
           <div>
             <dt>Blood is never sold here</dt>

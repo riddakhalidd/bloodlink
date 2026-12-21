@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Admin | BloodLink</title>
-    <meta name="description" content="BloodLink connects blood donors with patients and hospitals who need them." />
+    <meta name="description" content="BloodLink connects blood donors with patients who need them." />
     <meta name="theme-color" content="#8b0707" />
     <link rel="icon" href="/images/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/fonts/overlock-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin />
@@ -17,7 +17,6 @@
     <link rel="modulepreload" href="/js/api.js" />
     <link rel="modulepreload" href="/js/messages.js" />
     <link rel="modulepreload" href="/js/layout.js" />
-    <link rel="preload" href="/api/me" as="fetch" crossorigin />
     <script type="module" src="/js/pages/admin.js"></script>
   </head>
   <body>
@@ -32,8 +31,8 @@
         <h1>Admin</h1>
         <dl class="numbers">
           <div>
-            <dt>Hospitals to verify</dt>
-            <dd data-number="unverified">–</dd>
+            <dt>Accounts</dt>
+            <dd data-number="accounts">–</dd>
           </div>
           <div>
             <dt>Password requests</dt>
@@ -56,8 +55,8 @@
             <label for="show">Show</label
             ><select id="show" name="show">
               <option value="">Everyone</option>
-              <option value="hospitals">Hospitals</option>
-              <option value="people">People</option>
+              <option value="donors">Donors</option>
+              <option value="requesters">Requesters</option>
               <option value="resets">Password requests</option>
               <option value="blocked">Blocked</option>
             </select>

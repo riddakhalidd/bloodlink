@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Create an account | BloodLink</title>
-    <meta name="description" content="BloodLink connects blood donors with patients and hospitals who need them." />
+    <meta name="description" content="BloodLink connects blood donors with patients who need them." />
     <meta name="theme-color" content="#8b0707" />
     <link rel="icon" href="/images/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/fonts/overlock-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin />
@@ -17,7 +17,6 @@
     <link rel="modulepreload" href="/js/format.js" />
     <link rel="modulepreload" href="/js/messages.js" />
     <link rel="modulepreload" href="/js/forms.js" />
-    <link rel="preload" href="/api/me" as="fetch" crossorigin />
     <script type="module" src="/js/pages/simple.js"></script>
   </head>
   <body>
@@ -43,13 +42,6 @@
             <a href="/register/requester"
               ><img src="/images/requester-registration.webp" width="320" height="320" alt="" /><span
                 ><strong>I need blood for someone</strong><br />Post a request and invite matching donors.</span
-              ></a
-            >
-          </li>
-          <li>
-            <a href="/register/hospital"
-              ><img src="/images/hospital-registration.webp" width="320" height="320" alt="" /><span
-                ><strong>I work at a hospital</strong><br />Manage requests for all your patients in one place.</span
               ></a
             >
           </li>
